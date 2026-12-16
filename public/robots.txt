@@ -1,0 +1,16 @@
+# https://www.zypbyte.com/robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /*?*utm_
+
+# Explicit major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Canonical XML Sitemap
+Sitemap: https://www.zypbyte.com/sitemap.xml
