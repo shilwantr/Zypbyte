@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import {
   STUDIO_PREMISE_LINES,
   STUDIO_PRINCIPLES,
@@ -9,18 +8,28 @@ import {
   UPCOMING_PRODUCTS,
   LAB_EXPERIMENTS,
 } from "../../data/romalabsMergedData";
-import { VIEWPORT_SAFE } from "../../lib/motion";
+import { VIEWPORT_SAFE, EASE_SILK, SPRING_SNAPPY } from "../../lib/motion";
+import { playSfx } from "../../lib/sfx";
 
 export const StudioManifestoAndEcosystem: React.FC = () => {
   const [activeNode, setActiveNode] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
+  const handleSelectNode = (idx: number | null) => {
+    if (idx !== activeNode && idx !== null) {
+      playSfx("tick");
+    }
+    setActiveNode(idx);
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-6 space-y-28 pb-24">
       {/* 1. Kinetic Blur-Reveal Premise */}
-      <section className="py-12 border-y-2 border-ink">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-inkMuted mb-8">
-          ✳ Small Team. Serious Technology. Beautiful Products.
+      <section>
+        <hr className="skeuo-divider mb-12" />
+        <div className="font-mono text-xs uppercase tracking-[0.2em] text-inkMuted mb-8 flex items-center gap-2.5">
+          <span className="skeuo-led bg-[#EAB308] shadow-[0_0_6px_rgba(234,179,8,0.5)]" />
+          Small Team. Serious Technology. Tactile Products.
         </div>
         <div className="space-y-2">
           {STUDIO_PREMISE_LINES.map((line, i) => (
@@ -29,17 +38,18 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.45, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.48, delay: i * 0.07, ease: EASE_SILK }}
               className={`font-display text-4xl sm:text-6xl font-bold tracking-tight leading-none ${
                 i === 1 || i === 3
-                  ? "text-transparent [-webkit-text-stroke:2px_#18181B]"
-                  : "text-[#18181B]"
+                  ? "text-transparent [-webkit-text-stroke:2px_#1C1B18]"
+                  : "text-ink"
               }`}
             >
               {line}
             </motion.div>
           ))}
         </div>
+        <hr className="skeuo-divider mt-12" />
       </section>
 
       {/* 2. Three Core Studio Principles */}
@@ -59,15 +69,15 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_SAFE}
-              transition={{ delay: idx * 0.08, duration: 0.45 }}
-              className="comic-card rounded-2xl p-6 flex flex-col justify-between"
+              transition={{ delay: idx * 0.08, duration: 0.45, ease: EASE_SILK }}
+              className="skeuo-card rounded-2xl p-6 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between font-mono text-xs text-inkMuted mb-6">
                 <span>{item.number} / 03</span>
-                <span className="text-lg text-ink">{item.symbol}</span>
+                <span className="skeuo-led bg-[#0EA5E9] shadow-[0_0_6px_rgba(14,165,233,0.45)]" />
               </div>
               <div>
-                <h4 className="font-display text-2xl font-bold text-ink">{item.name}</h4>
+                <h4 className="font-display text-xl font-bold text-ink">{item.name}</h4>
                 <p className="text-sm text-inkMuted mt-2 leading-relaxed">{item.statement}</p>
               </div>
             </motion.div>
@@ -93,7 +103,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
 
         <div
           onPointerLeave={() => setActiveNode(null)}
-          className="relative h-[420px] sm:h-[460px] rounded-3xl bg-white border-2 border-ink shadow-comic overflow-hidden bg-halftone"
+          className="relative h-[420px] sm:h-[460px] rounded-3xl skeuo-well overflow-hidden"
         >
           <svg
             viewBox="0 0 100 100"
@@ -107,21 +117,21 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
                 y1="50"
                 x2={node.x}
                 y2={node.y}
-                stroke="#18181B"
-                strokeWidth={activeNode === i ? "0.6" : "0.28"}
-                strokeOpacity={activeNode === null || activeNode === i ? 0.65 : 0.14}
+                stroke="#1C1B18"
+                strokeWidth={activeNode === i ? "0.65" : "0.28"}
+                strokeOpacity={activeNode === null || activeNode === i ? 0.55 : 0.14}
               />
             ))}
           </svg>
 
-          {/* Center ZypByte Core */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-full bg-ink text-white border-2 border-ink text-center shadow-lg flex items-center gap-2.5">
+          {/* Center ZypByte Machined Core Medallion */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-full skeuo-chassis text-white text-center flex items-center gap-2.5 z-10">
             <img
               src="/logo-64.png"
               alt="ZypByte logo"
               width={28}
               height={28}
-              className="w-7 h-7 rounded-full border border-white/30 object-cover"
+              className="w-7 h-7 rounded-full border border-white/25 object-cover"
             />
             <div className="text-left">
               <div className="font-display font-bold text-sm tracking-tight">ZYPBYTE</div>
@@ -131,25 +141,32 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             </div>
           </div>
 
-          {/* Orbiting Interactive Nodes */}
+          {/* Orbiting Interactive Keycap Nodes */}
           {ECOSYSTEM_NODES.map((node, i) => {
             const isSelected = activeNode === i;
             return (
-              <button
+              <motion.button
                 key={node.label}
                 type="button"
-                onPointerEnter={() => setActiveNode(i)}
-                onFocus={() => setActiveNode(i)}
-                onClick={() => setActiveNode(isSelected ? null : i)}
+                onPointerEnter={() => handleSelectNode(i)}
+                onFocus={() => handleSelectNode(i)}
+                onClick={() => {
+                  playSfx("click");
+                  setActiveNode(isSelected ? null : i);
+                }}
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { scale: isSelected ? 1.08 : 1 }
+                }
+                transition={SPRING_SNAPPY}
                 style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold border-2 border-ink transition-all ${
-                  isSelected
-                    ? "bg-[#FACC15] text-ink scale-110 shadow-comic-sm z-20"
-                    : "bg-white text-ink hover:bg-sky-50 z-10"
+                className={`absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold ${
+                  isSelected ? "skeuo-btn-amber z-20" : "skeuo-btn z-10"
                 }`}
               >
                 {node.label}
-              </button>
+              </motion.button>
             );
           })}
 
@@ -158,7 +175,8 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             key={activeNode ?? "idle"}
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto bg-white border-2 border-ink rounded-xl px-4 py-2.5 shadow-comic-sm"
+            transition={{ duration: 0.25, ease: EASE_SILK }}
+            className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto skeuo-card rounded-xl px-4 py-2.5"
           >
             <span className="font-mono text-[10px] uppercase tracking-widest text-inkMuted block">
               {activeNode !== null
@@ -185,25 +203,25 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             {UPCOMING_PRODUCTS.map((p) => (
               <div
                 key={p.number}
-                className="bg-white border border-zinc-200 hover:border-ink rounded-xl p-4 transition-colors"
+                className="skeuo-card rounded-2xl p-4"
               >
                 <div className="flex items-center justify-between font-mono text-[11px] text-inkMuted">
                   <span>
                     {p.number} · {p.category}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-zinc-100 text-ink font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-full skeuo-well text-ink font-semibold text-[10px]">
                     {p.status}
                   </span>
                 </div>
-                <div className="font-display text-lg font-bold text-ink mt-1">{p.name}</div>
-                <p className="text-xs text-inkMuted mt-1">{p.description}</p>
+                <div className="font-display text-lg font-bold text-ink mt-1.5">{p.name}</div>
+                <p className="text-xs text-inkMuted mt-1 leading-relaxed">{p.description}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-inkMuted">
                 Work In Progress
@@ -212,17 +230,19 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             </div>
             <Link
               to="/lab"
-              className="comic-card px-4 py-2 rounded-full text-xs font-mono font-bold inline-flex items-center gap-1.5"
+              onClick={() => playSfx("click")}
+              className="skeuo-btn px-4 py-2 rounded-full text-xs font-mono font-bold inline-flex items-center gap-2"
             >
-              Play 4 Lab Games <ArrowUpRight className="w-3.5 h-3.5" />
+              <span className="skeuo-led bg-[#10B981]" />
+              Play 4 Lab Games
             </Link>
           </div>
 
-          <div className="divide-y divide-zinc-200 border-y-2 border-ink bg-white rounded-2xl overflow-hidden">
+          <div className="skeuo-card rounded-2xl divide-y divide-ink/10 overflow-hidden">
             {LAB_EXPERIMENTS.map((exp) => (
               <div
                 key={exp.number}
-                className="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-paper transition-colors"
+                className="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-white/40 transition-colors"
               >
                 <div className="flex items-center gap-4">
                   <span className="font-mono text-xs text-inkMuted">{exp.number}</span>
@@ -231,7 +251,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
                   </span>
                   <span className="text-sm text-inkMuted">{exp.detail}</span>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-ink bg-[#FAF9F6] text-ink shrink-0">
+                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full skeuo-well text-ink shrink-0 font-semibold">
                   {exp.status}
                 </span>
               </div>

@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Gamepad2, ChevronUp, ChevronDown } from "lucide-react";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
+import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
+import { playSfx } from "../lib/sfx";
 
 type PresetId = "MANGA_PAPER" | "NOIR_INK" | "NEO_BRUTALIST";
 
-const PRESETS: Record<PresetId, { label: string; bg: string; card: string; text: string; accent: string }> = {
-  MANGA_PAPER: { label: "Manga Paper", bg: "#FAF9F6", card: "#FFFFFF", text: "#18181B", accent: "#FACC15" },
-  NOIR_INK: { label: "Noir Ink", bg: "#09090B", card: "#18181B", text: "#FAFAFA", accent: "#00E5FF" },
-  NEO_BRUTALIST: { label: "Neo-Brutalist", bg: "#FEF08A", card: "#FFFFFF", text: "#09090B", accent: "#FF5A5F" },
+const PRESETS: Record<PresetId, { label: string; bg: string; text: string; accent: string }> = {
+  MANGA_PAPER: { label: "Manga Paper", bg: "#ECE7DD", text: "#1C1B18", accent: "#EAB308" },
+  NOIR_INK: { label: "Noir Ink", bg: "#121215", text: "#FAFAFA", accent: "#00E5FF" },
+  NEO_BRUTALIST: { label: "Neo-Brutalist", bg: "#FEF08A", text: "#1C1B18", accent: "#FF5A5F" },
 };
 
 const FEATURED_GAMES = [
@@ -27,13 +29,15 @@ export const SwipePlayPage: React.FC = () => {
 
   const theme = PRESETS[preset];
   const game = FEATURED_GAMES[index];
+  const isNoir = preset === "NOIR_INK";
 
   const step = (dir: number) => {
+    playSfx("step");
     setIndex((prev) => (prev + dir + FEATURED_GAMES.length) % FEATURED_GAMES.length);
   };
 
   const demo = (
-    <div className="comic-card rounded-2xl overflow-hidden">
+    <div className="skeuo-card rounded-3xl overflow-hidden">
       <div
         style={{ backgroundColor: theme.bg, color: theme.text }}
         className="p-8 sm:p-10 transition-colors duration-300 flex flex-col items-center"
@@ -42,21 +46,22 @@ export const SwipePlayPage: React.FC = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={game.title}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -26 }}
+              exit={{ opacity: 0, y: -24 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              style={{ backgroundColor: theme.card, color: theme.text }}
-              className="rounded-2xl border-2 border-ink p-6 shadow-comic"
+              className={`rounded-2xl p-6 ${isNoir ? "skeuo-chassis text-white" : "skeuo-card text-ink"}`}
             >
               <div className="flex items-center justify-between mb-4">
                 <span
                   style={{ backgroundColor: theme.accent }}
-                  className="font-mono text-xs font-bold px-2.5 py-0.5 rounded border border-ink text-ink"
+                  className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md border border-ink/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] text-ink"
                 >
                   {game.burst}
                 </span>
-                <Gamepad2 className="w-5 h-5 opacity-70" />
+                <span className="font-mono text-[11px] uppercase tracking-widest opacity-65">
+                  #{String(index + 1).padStart(2, "0")}
+                </span>
               </div>
 
               <h3 className="font-display text-2xl font-bold">{game.title}</h3>
@@ -71,14 +76,14 @@ export const SwipePlayPage: React.FC = () => {
             <button
               type="button"
               onClick={() => step(-1)}
-              className="px-3.5 py-1.5 rounded-full bg-white text-ink border-2 border-ink text-xs font-mono font-semibold inline-flex items-center gap-1 hover:-translate-y-0.5 transition-transform"
+              className="skeuo-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold inline-flex items-center gap-1"
             >
               <ChevronUp className="w-4 h-4" /> Prev Game
             </button>
             <button
               type="button"
               onClick={() => step(1)}
-              className="px-3.5 py-1.5 rounded-full bg-white text-ink border-2 border-ink text-xs font-mono font-semibold inline-flex items-center gap-1 hover:translate-y-0.5 transition-transform"
+              className="skeuo-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold inline-flex items-center gap-1"
             >
               Next Game <ChevronDown className="w-4 h-4" />
             </button>
@@ -87,21 +92,17 @@ export const SwipePlayPage: React.FC = () => {
       </div>
 
       {/* Comic Theme Preset Bar */}
-      <div className="bg-white p-4 flex flex-wrap items-center justify-center gap-2 border-t-2 border-ink">
-        {(Object.keys(PRESETS) as PresetId[]).map((key) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setPreset(key)}
-            className={`px-3 py-1.5 rounded-full text-xs font-mono border transition-colors ${
-              preset === key
-                ? "bg-ink text-white border-ink"
-                : "bg-paper text-ink border-zinc-300 hover:border-ink"
-            }`}
-          >
-            {PRESETS[key].label}
-          </button>
-        ))}
+      <div className="bg-[#EFEAE0] p-4 flex flex-wrap items-center justify-center gap-2 border-t border-ink/15">
+        <SegmentedPillGroup<PresetId>
+          layoutGroupId="swipeplay-preset"
+          surface="light"
+          value={preset}
+          onChange={setPreset}
+          options={(Object.keys(PRESETS) as PresetId[]).map((key) => ({
+            value: key,
+            label: PRESETS[key].label,
+          }))}
+        />
       </div>
     </div>
   );

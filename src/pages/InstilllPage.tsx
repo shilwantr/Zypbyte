@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Wind } from "lucide-react";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
 import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
+import { playSfx } from "../lib/sfx";
 
 const LIVING_THEMES = [
   { code: "MS", name: "Midnight Sage", bg: "linear-gradient(135deg, #091210, #134E4A)", text: "#CCFBF1" },
@@ -13,18 +13,33 @@ const LIVING_THEMES = [
   { code: "CW", name: "Clean White", bg: "linear-gradient(135deg, #F8FAFC, #E2E8F0)", text: "#0F172A" },
 ];
 
+const BREATH_PHASES = ["Inhale", "Hold", "Exhale", "Hold"] as const;
+
 export const InstilllPage: React.FC = () => {
   const project = getProjectBySlug("instilll")!;
   const [selected, setSelected] = useState(LIVING_THEMES[0]);
   const [breathing, setBreathing] = useState(false);
+  const [phaseIndex, setPhaseIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
+  useEffect(() => {
+    if (!breathing) {
+      setPhaseIndex(0);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setPhaseIndex((prev) => (prev + 1) % BREATH_PHASES.length);
+    }, 2000);
+    return () => window.clearInterval(id);
+  }, [breathing]);
+
   const demo = (
-    <div className="comic-card rounded-2xl overflow-hidden">
+    <div className="skeuo-card rounded-3xl overflow-hidden">
       <div
         style={{ background: selected.bg, color: selected.text }}
-        className="p-8 sm:p-12 transition-all duration-500 flex flex-col items-center justify-center text-center min-h-[280px]"
+        className="p-8 sm:p-12 transition-all duration-500 flex flex-col items-center justify-center text-center min-h-[290px]"
       >
+        {/* Translucent Glassmorphic / Skeuomorphic Breathing Sphere */}
         <motion.div
           animate={
             breathing && !prefersReducedMotion
@@ -36,9 +51,11 @@ export const InstilllPage: React.FC = () => {
               ? { repeat: Infinity, duration: 8, ease: "easeInOut" }
               : { duration: 0.3 }
           }
-          className="w-24 h-24 rounded-full border-2 border-current flex items-center justify-center backdrop-blur-sm bg-white/10 mb-6"
+          className="w-28 h-28 rounded-full border border-white/35 flex items-center justify-center backdrop-blur-md bg-white/15 shadow-[inset_0_4px_12px_rgba(255,255,255,0.45),0_12px_28px_rgba(0,0,0,0.28)] mb-6"
         >
-          <Wind className="w-8 h-8" />
+          <span className="font-mono text-[11px] uppercase tracking-widest font-bold">
+            {breathing ? BREATH_PHASES[phaseIndex] : "Ready"}
+          </span>
         </motion.div>
 
         <div className="font-mono text-xs uppercase tracking-widest opacity-80">
@@ -48,14 +65,17 @@ export const InstilllPage: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => setBreathing((b) => !b)}
-          className="mt-5 px-4 py-2 rounded-full border border-current text-xs font-mono uppercase tracking-wider hover:bg-white/15 transition-colors"
+          onClick={() => {
+            playSfx("chime");
+            setBreathing((b) => !b);
+          }}
+          className="mt-5 px-5 py-2 rounded-full border border-current/50 bg-white/10 backdrop-blur-sm text-xs font-mono uppercase tracking-wider hover:bg-white/20 active:scale-95 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
         >
           {breathing ? "Pause Breath Orb" : "Start Box Breath Preview"}
         </button>
       </div>
 
-      <div className="bg-white p-4 flex flex-wrap items-center justify-center gap-2 border-t-2 border-ink">
+      <div className="bg-[#EFEAE0] p-4 flex flex-wrap items-center justify-center gap-2 border-t border-ink/15">
         <SegmentedPillGroup
           layoutGroupId="instilll-theme"
           surface="light"

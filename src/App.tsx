@@ -17,10 +17,10 @@ import {
   ContactPage,
 } from "./pages/StudioStaticPages";
 import { ALL_SEO_ROUTES } from "./data/seoRoutes";
-import { CustomCursor } from "./components/CustomCursor";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { SketchSvgDefs } from "./components/comic/SketchCharacter";
 import { AppShell } from "./components/AppShell";
+import { PageTransition } from "./components/PageTransition";
 
 const deepDiveRoutes = ALL_SEO_ROUTES.filter((r) => Boolean(r.parentProject));
 
@@ -33,28 +33,27 @@ const ScrollToTop: React.FC = () => {
 };
 
 const NotFoundPage: React.FC = () => (
-  <main className="flex flex-col items-center justify-center px-6 text-center pt-36 pb-24">
-    <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 bg-[#FACC15] border-2 border-ink shadow-comic-sm mb-4">
-      404 · Page Not Found
-    </span>
-    <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink">
-      This page is off the sketchbook.
-    </h1>
-    <p className="mt-3 text-inkMuted max-w-md">
-      Head back to the ZypByte studio landing page or explore our full project directory.
-    </p>
-    <div className="mt-8 flex flex-wrap gap-3 justify-center">
-      <Link to="/" className="comic-card px-5 py-2.5 rounded-full text-sm font-semibold">
-        Return Home →
-      </Link>
-      <Link
-        to="/projects"
-        className="px-5 py-2.5 rounded-full border-2 border-ink bg-white hover:bg-zinc-100 text-sm font-semibold"
-      >
-        Browse Projects
-      </Link>
-    </div>
-  </main>
+  <PageTransition>
+    <main className="flex flex-col items-center justify-center px-6 text-center pt-36 pb-24">
+      <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full skeuo-badge mb-4">
+        404 · Page Not Found
+      </span>
+      <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink">
+        This page is off the sketchbook.
+      </h1>
+      <p className="mt-3 text-inkMuted max-w-md">
+        Head back to the ZypByte studio landing page or explore our full project directory.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3 justify-center">
+        <Link to="/" className="skeuo-btn-dark px-5 py-2.5 rounded-full text-sm font-semibold">
+          Return Home
+        </Link>
+        <Link to="/projects" className="skeuo-btn px-5 py-2.5 rounded-full text-sm font-semibold">
+          Browse Projects
+        </Link>
+      </div>
+    </main>
+  </PageTransition>
 );
 
 const AnimatedRoutes: React.FC = () => {
@@ -92,7 +91,6 @@ export default function App() {
       {/* Global SVG filter defs for subtle hand-drawn ink edges */}
       <SketchSvgDefs />
       <ScrollProgressBar />
-      <CustomCursor />
       <AppShell>
         <AnimatedRoutes />
       </AppShell>

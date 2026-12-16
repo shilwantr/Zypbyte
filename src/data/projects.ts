@@ -49,7 +49,7 @@ export const ZYPBYTE_PROJECTS: ProjectMeta[] = [
     ],
     techStack: ["React 18", "TypeScript", "HTML5 Canvas", "Framer Motion", "Tailwind CSS", "Firebase"],
     characterQuote:
-      "Notice how the water calms down here? inSTILLL runs 11 real-time canvas worlds at 60 FPS so your screen breathes with you.",
+      "inSTILLL runs 11 real-time 60 FPS canvas worlds with zero video bloat—so your screen shifts rhythm and breathes right alongside you.",
     characterSpeaker: "mina",
     highlights: [
       {
@@ -138,7 +138,7 @@ export const ZYPBYTE_PROJECTS: ProjectMeta[] = [
     ],
     techStack: ["Kotlin", "Jetpack Compose", "Firebase Firestore", "Google Auth", "Dynamic Terrain Theming"],
     characterQuote:
-      "When atripscape. hits the screen, all the water drips straight off the glass—welcome to our crisp 2D comic world!",
+      "Pick a biome—Hiking, Water, Desert, Snow, or Forest—and the entire interface re-themes around the terrain you are exploring.",
     characterSpeaker: "mina",
     highlights: [
       {

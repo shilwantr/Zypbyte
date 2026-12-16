@@ -55,21 +55,21 @@ export const STUDIO_PREMISE_LINES = [
 export const STUDIO_PRINCIPLES = [
   {
     number: "01",
-    name: "PRIVACY",
-    statement: "Your data should belong to you.",
-    symbol: "◌",
+    name: "PRIVACY BY ARCHITECTURE",
+    statement:
+      "Local-first storage and plain-English permissions come standard—never bolted on as an afterthought.",
   },
   {
     number: "02",
-    name: "SIMPLICITY",
-    statement: "Complex technology should feel effortless.",
-    symbol: "—",
+    name: "TACTILE SIMPLICITY",
+    statement:
+      "Complex shaders, physics engines, and utilities should respond like well-machined physical tools.",
   },
   {
     number: "03",
-    name: "CRAFT",
-    statement: "Every interaction deserves attention.",
-    symbol: "✳",
+    name: "OBSESSIVE CRAFT",
+    statement:
+      "Every spring curve, touch target, and frame budget is tuned until the interface disappears into flow.",
   },
 ];
 
@@ -87,40 +87,40 @@ export const ECOSYSTEM_NODES = [
 export const UPCOMING_PRODUCTS = [
   {
     number: "01",
-    name: "Camera",
+    name: "Optic Studio",
     category: "INTELLIGENT IMAGING",
-    description: "Next-generation camera utilities and intelligent imaging tools.",
+    description: "Manual-feel mobile camera utilities with on-device film optics and zero cloud lock-in.",
     status: "IN DEVELOPMENT",
   },
   {
     number: "02",
-    name: "Language",
+    name: "Lingua Loop",
     category: "COMMUNICATION",
-    description: "AI-assisted language learning and communication.",
+    description: "Short, conversational language drills built for daily rhythm instead of streak anxiety.",
     status: "EXPLORING",
   },
   {
     number: "03",
-    name: "Mind",
+    name: "Still Companion",
     category: "WELLBEING",
-    description: "Mental wellness and personal wellbeing tools.",
+    description: "Ambient desk timers and nervous-system reset tools extending the inSTILLL ecosystem.",
     status: "IN DEVELOPMENT",
   },
   {
     number: "04",
-    name: "More",
-    category: "THE UNKNOWN",
-    description: "Experimental products being explored inside ZypByte.",
+    name: "Workshop Prototypes",
+    category: "R&D",
+    description: "Small single-purpose utilities graduated directly from our public browser Lab.",
     status: "EXPLORING",
   },
 ];
 
 export const LAB_EXPERIMENTS = [
-  { name: "AI", number: "01", status: "EXPLORING", detail: "Intelligence that feels genuinely useful." },
-  { name: "VISION", number: "02", status: "PROTOTYPE", detail: "New ways of seeing and understanding." },
-  { name: "AUDIO", number: "03", status: "EXPLORING", detail: "Making sound more intuitive." },
-  { name: "PRIVACY", number: "04", status: "IN DEVELOPMENT", detail: "Control that stays in your hands." },
-  { name: "LANGUAGE", number: "05", status: "EXPLORING", detail: "Removing barriers between people." },
-  { name: "WELLNESS", number: "06", status: "COMING SOON", detail: "Technology for a more mindful life." },
-  { name: "COMPUTATION", number: "07", status: "PROTOTYPE", detail: "Experiments at the edge of possibility." },
+  { name: "SHADERS", number: "01", status: "ACTIVE", detail: "Deterministic 60 FPS procedural worlds with zero video payloads." },
+  { name: "VISION", number: "02", status: "PROTOTYPE", detail: "Low-latency on-device camera pipelines and tactile viewfinders." },
+  { name: "AUDIO", number: "03", status: "EXPLORING", detail: "Generative ambient soundscapes synced to breathing cadence." },
+  { name: "PRIVACY", number: "04", status: "IN DEVELOPMENT", detail: "Zero-telemetry local vaults and transparent permission flows." },
+  { name: "INPUT PHYSICS", number: "05", status: "ACTIVE", detail: "Spring-damped gestures, magnetic detents, and 2.5D touch arenas." },
+  { name: "WELLNESS", number: "06", status: "ACTIVE", detail: "Calm pattern-interrupts that break doomscrolling without nagging." },
+  { name: "MICRO-GAMES", number: "07", status: "PROTOTYPE", detail: "Sub-second arcade loops built on native Canvas and Compose." },
 ];

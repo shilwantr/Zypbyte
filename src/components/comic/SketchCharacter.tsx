@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { playSfx } from "../../lib/sfx";
 
 export type CharacterId = "pip" | "mina";
 export type CharacterPose = "wave" | "point" | "idea" | "celebrate";
@@ -40,11 +41,14 @@ export const SketchCharacter: React.FC<SketchCharacterProps> = ({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18, rotate: isPip ? -2 : 2 }}
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20, rotate: isPip ? -2 : 2 }}
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ type: "spring", stiffness: 220, damping: 18 }}
-      className={`inline-flex flex-col items-center select-none ${className}`}
+      whileHover={prefersReducedMotion ? undefined : { y: -6, rotate: isPip ? -2 : 2 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+      onClick={() => playSfx("tick")}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ type: "spring", stiffness: 240, damping: 20 }}
+      className={`inline-flex flex-col items-center select-none cursor-pointer ${className}`}
     >
       <motion.svg
         width={size}
@@ -52,10 +56,10 @@ export const SketchCharacter: React.FC<SketchCharacterProps> = ({
         viewBox="0 0 160 170"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="ink-wobble overflow-visible"
-        animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
+        className="ink-wobble overflow-visible drop-shadow-[0_10px_12px_rgba(28,27,24,0.14)]"
+        animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
         transition={
-          prefersReducedMotion ? undefined : { repeat: Infinity, duration: 3.4, ease: "easeInOut" }
+          prefersReducedMotion ? undefined : { repeat: Infinity, duration: 3.8, ease: "easeInOut" }
         }
         role="img"
         aria-label={isPip ? "Pip, ZypByte sketch engineer character" : "Mina, ZypByte sketch designer character"}
@@ -204,7 +208,7 @@ export const SketchCharacter: React.FC<SketchCharacterProps> = ({
         <circle cx="98" cy="56" r="3" fill="#FF5A5F" fillOpacity="0.35" />
       </motion.svg>
 
-      <span className="mt-1 font-mono text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white border border-ink text-ink font-semibold">
+      <span className="mt-1.5 font-mono text-[11px] uppercase tracking-widest px-3 py-0.5 rounded-full skeuo-badge text-ink font-semibold">
         {isPip ? "Pip · Systems" : "Mina · Design"}
       </span>
     </motion.div>

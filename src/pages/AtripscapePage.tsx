@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Compass, Dices } from "lucide-react";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
+import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
+import { playSfx } from "../lib/sfx";
 
 const TERRAINS = [
   {
@@ -58,6 +59,7 @@ export const AtripscapePage: React.FC = () => {
   const current = TERRAINS[activeIdx];
 
   const rollDice = () => {
+    playSfx("dice");
     let next = activeIdx;
     while (next === activeIdx) {
       next = Math.floor(Math.random() * TERRAINS.length);
@@ -66,10 +68,10 @@ export const AtripscapePage: React.FC = () => {
   };
 
   const demo = (
-    <div className="comic-card rounded-2xl overflow-hidden">
+    <div className="skeuo-card rounded-3xl overflow-hidden">
       <motion.div
         key={current.id}
-        initial={{ opacity: 0.4, scale: 0.99 }}
+        initial={{ opacity: 0.45, scale: 0.99 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.28 }}
         style={{ backgroundColor: current.bg }}
@@ -78,18 +80,16 @@ export const AtripscapePage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <span
             style={{ backgroundColor: current.accent }}
-            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1 rounded-md border border-ink text-ink"
+            className="inline-flex items-center font-mono text-xs font-bold uppercase px-3 py-1 rounded-md border border-ink/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] text-ink"
           >
-            <Compass className="w-3.5 h-3.5" />
             Terrain · {current.label}
           </span>
 
           <button
             type="button"
             onClick={rollDice}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-ink text-xs font-mono font-bold shadow-comic-sm hover:-translate-y-0.5 active:translate-y-0 transition-transform"
+            className="skeuo-btn-amber px-4 py-1.5 rounded-full text-xs font-mono font-bold"
           >
-            <Dices className="w-4 h-4" />
             Roll the Dice
           </button>
         </div>
@@ -99,21 +99,20 @@ export const AtripscapePage: React.FC = () => {
         <p className="text-base text-ink/85 mt-4 max-w-2xl leading-relaxed">{current.note}</p>
       </motion.div>
 
-      <div className="bg-white p-4 flex flex-wrap items-center justify-center gap-2 border-t-2 border-ink">
-        {TERRAINS.map((t, idx) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setActiveIdx(idx)}
-            className={`px-3 py-1.5 rounded-full text-xs font-mono border transition-colors ${
-              idx === activeIdx
-                ? "bg-ink text-white border-ink"
-                : "bg-paper text-ink border-zinc-300 hover:border-ink"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="bg-[#EFEAE0] p-4 flex flex-wrap items-center justify-center gap-2 border-t border-ink/15">
+        <SegmentedPillGroup
+          layoutGroupId="atripscape-terrain"
+          surface="light"
+          value={current.id}
+          onChange={(id) => {
+            const idx = TERRAINS.findIndex((t) => t.id === id);
+            if (idx !== -1) setActiveIdx(idx);
+          }}
+          options={TERRAINS.map((t) => ({
+            value: t.id,
+            label: t.label,
+          }))}
+        />
       </div>
     </div>
   );

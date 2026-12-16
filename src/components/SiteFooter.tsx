@@ -3,17 +3,19 @@ import { Link } from "react-router-dom";
 
 export const SiteFooter: React.FC = () => {
   return (
-    <footer className="border-t-2 border-[#18181B] bg-white text-[#18181B]">
+    <footer className="bg-gradient-to-b from-[#F4F0E8] to-[#E6E0D4] border-t border-ink/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] text-[#1C1B18]">
       <div className="max-w-6xl mx-auto px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-3">
           <Link to="/" className="font-display font-bold text-xl flex items-center gap-2.5">
-            <img
-              src="/logo-64.png"
-              alt="ZypByte Pvt. Ltd. logo"
-              width={28}
-              height={28}
-              className="w-7 h-7 rounded-lg border border-[#18181B] object-cover"
-            />
+            <span className="p-0.5 rounded-lg skeuo-well inline-flex">
+              <img
+                src="/logo-64.png"
+                alt="ZypByte Pvt. Ltd. logo"
+                width={28}
+                height={28}
+                className="w-7 h-7 rounded-md object-cover"
+              />
+            </span>
             <span>ZypByte</span>
           </Link>
           <p className="text-sm text-zinc-600 leading-relaxed">
@@ -59,10 +61,10 @@ export const SiteFooter: React.FC = () => {
         </div>
       </div>
 
-      <div className="border-t border-zinc-200 px-6 py-5">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-600">
+      <div className="border-t border-ink/10 px-6 py-5">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-inkMuted">
           <span>© 2026 ZypByte Pvt. Ltd. All rights reserved.</span>
-          <a href="mailto:care@zypbyte.com" className="hover:text-[#18181B]">
+          <a href="mailto:care@zypbyte.com" className="hover:text-ink">
             care@zypbyte.com
           </a>
         </div>

@@ -2,6 +2,7 @@ import React from "react";
 import { HeroSection } from "../components/landing/HeroSection";
 import { ComicStorySection } from "../components/landing/ComicStorySection";
 import { SEOHead } from "../components/seo/SEOHead";
+import { PageTransition } from "../components/PageTransition";
 import { SITE_URL, getSeoRoute } from "../data/seoRoutes";
 
 export const LandingPage: React.FC = () => {
@@ -15,10 +16,12 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <main className="bg-paper">
-      <SEOHead route={route} jsonLd={websiteSchema} />
-      <HeroSection />
-      <ComicStorySection />
-    </main>
+    <PageTransition>
+      <main className="bg-tactile-desk">
+        <SEOHead route={route} jsonLd={websiteSchema} />
+        <HeroSection />
+        <ComicStorySection />
+      </main>
+    </PageTransition>
   );
 };

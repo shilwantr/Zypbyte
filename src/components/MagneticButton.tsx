@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { playSfx } from "../lib/sfx";
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -16,8 +17,8 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const prefersReducedMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 280, damping: 20 });
-  const sy = useSpring(y, { stiffness: 280, damping: 20 });
+  const sx = useSpring(x, { stiffness: 260, damping: 22 });
+  const sy = useSpring(y, { stiffness: 260, damping: 22 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (prefersReducedMotion) return;
@@ -38,12 +39,15 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     <motion.button
       ref={ref}
       type="button"
-      onClick={onClick}
+      onClick={() => {
+        playSfx("click");
+        onClick?.();
+      }}
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
       style={prefersReducedMotion ? undefined : { x: sx, y: sy }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-      className={`comic-card px-6 py-3 rounded-full font-semibold text-sm text-ink inline-flex items-center gap-2 ${className}`}
+      className={`skeuo-btn px-6 py-3 rounded-full font-semibold text-sm text-ink inline-flex items-center gap-2 ${className}`}
     >
       {children}
     </motion.button>

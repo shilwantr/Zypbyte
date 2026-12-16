@@ -64,7 +64,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
     path: "/craft",
     title: "Web Shaders & Android Craft | ZypByte Pvt. Ltd.",
     description:
-      "Inside ZypByte's technical craft: HTML5 Canvas water ripples, 60 FPS ambient shaders, Jetpack Compose Canvas mini-games, and dynamic terrain theming.",
+      "Inside ZypByte's technical craft: tactile HTML5 Canvas physics, 60 FPS ambient shaders, Jetpack Compose Canvas mini-games, and dynamic terrain theming.",
     keywords: ["HTML5 Canvas shaders", "Jetpack Compose Canvas", "Framer Motion scroll", "ZypByte craft"],
     priority: 0.8,
     changefreq: "monthly",
