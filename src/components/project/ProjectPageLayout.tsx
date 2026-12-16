@@ -6,6 +6,8 @@ import { Navbar } from "../Navbar";
 import { type ProjectMeta, ZYPBYTE_PROJECTS } from "../../data/projects";
 import { SketchCharacter } from "../comic/SketchCharacter";
 import { SpeechBubble } from "../comic/SpeechBubble";
+import { SEOHead } from "../seo/SEOHead";
+import { ALL_SEO_ROUTES, SITE_URL, getSeoRoute } from "../../data/seoRoutes";
 
 interface ProjectPageLayoutProps {
   project: ProjectMeta;
@@ -18,6 +20,17 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
 }) => {
   const currentIdx = ZYPBYTE_PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = ZYPBYTE_PROJECTS[(currentIdx + 1) % ZYPBYTE_PROJECTS.length];
+  const seoRoute = getSeoRoute(project.path)!;
+  const deepDives = ALL_SEO_ROUTES.filter((r) => r.parentProject === project.slug);
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.name,
+    applicationCategory: project.category,
+    description: project.summary,
+    url: `${SITE_URL}${project.path}`,
+    operatingSystem: project.slug === "instilll" ? "Web" : "Android",
+  };
 
   return (
     <motion.div
@@ -27,6 +40,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-screen bg-paper text-ink"
     >
+      <SEOHead route={seoRoute} jsonLd={softwareSchema} />
       <Navbar isLiquidMode={false} />
 
       <main className="max-w-5xl mx-auto px-6 pt-28 pb-24">
@@ -134,6 +148,29 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
             </span>
           ))}
         </section>
+
+        {/* Deep-Dive Subpages */}
+        {deepDives.length > 0 && (
+          <section className="py-10 border-t border-zinc-200">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-inkMuted mb-5">
+              Explore {project.name} Deep Dives
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {deepDives.map((sub) => (
+                <Link
+                  key={sub.path}
+                  to={sub.path}
+                  className="bg-white border border-zinc-200 hover:border-ink rounded-xl p-4 flex items-center justify-between gap-2 transition-colors"
+                >
+                  <span className="font-display font-semibold text-sm text-ink">
+                    {sub.h1 ?? sub.title}
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0 text-inkMuted" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Next Project Portal */}
         <section className="mt-14 pt-10 border-t-2 border-ink flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

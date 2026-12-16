@@ -158,7 +158,22 @@ export const ComicStorySection: React.FC = () => {
           <div className="font-display font-bold text-ink text-base">
             ZypByte <span className="font-normal text-inkMuted">· Interactive Product Studio</span>
           </div>
-          <div className="flex items-center gap-5 font-mono text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs">
+            <Link to="/projects" className="hover:text-ink transition-colors">
+              /projects
+            </Link>
+            <Link to="/about" className="hover:text-ink transition-colors">
+              /about
+            </Link>
+            <Link to="/craft" className="hover:text-ink transition-colors">
+              /craft
+            </Link>
+            <Link to="/faq" className="hover:text-ink transition-colors">
+              /faq
+            </Link>
+            <Link to="/contact" className="hover:text-ink transition-colors">
+              /contact
+            </Link>
             {ZYPBYTE_PROJECTS.map((p) => (
               <Link key={p.slug} to={p.path} className="hover:text-ink transition-colors">
                 /{p.slug}
