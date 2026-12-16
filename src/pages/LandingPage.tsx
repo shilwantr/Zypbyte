@@ -17,7 +17,7 @@ export const LandingPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <main className="bg-tactile-desk">
+      <main className="bg-hw-canvas">
         <SEOHead route={route} jsonLd={websiteSchema} />
         <HeroSection />
         <ComicStorySection />

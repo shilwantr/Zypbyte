@@ -38,7 +38,7 @@ export const DeepDivePage: React.FC<DeepDivePageProps> = ({ route }) => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} jsonLd={breadcrumbSchema} />
 
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
@@ -65,7 +65,7 @@ export const DeepDivePage: React.FC<DeepDivePageProps> = ({ route }) => {
             <p className="mt-4 text-lg sm:text-xl text-inkMuted leading-relaxed">
               {route.description}
             </p>
-            <hr className="skeuo-divider mt-10" />
+            <hr className="hw-divider mt-10" />
           </header>
 
           {/* Sketch Character Callout */}
@@ -110,7 +110,7 @@ export const DeepDivePage: React.FC<DeepDivePageProps> = ({ route }) => {
           {/* Internal SEO Cross-Links to Sibling Pages */}
           {siblings.length > 0 && (
             <section className="mt-12 pt-10">
-              <hr className="skeuo-divider mb-10" />
+              <hr className="hw-divider mb-10" />
               <h3 className="font-mono text-xs uppercase tracking-widest text-inkMuted mb-5">
                 More on {parent?.name}
               </h3>
@@ -120,7 +120,7 @@ export const DeepDivePage: React.FC<DeepDivePageProps> = ({ route }) => {
                     key={sib.path}
                     to={sib.path}
                     onClick={() => playSfx("click")}
-                    className="skeuo-card skeuo-card-interactive rounded-2xl p-4 flex items-center justify-between"
+                    className="hw-panel hw-panel-interactive rounded-2xl p-4 flex items-center justify-between"
                   >
                     <span className="font-display font-semibold text-sm text-ink">
                       {sib.h1 ?? sib.title}

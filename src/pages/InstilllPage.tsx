@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
 import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
+import { HardwareToggle } from "../components/ui/HardwareControls";
 import { playSfx } from "../lib/sfx";
 
 const LIVING_THEMES = [
@@ -34,12 +35,12 @@ export const InstilllPage: React.FC = () => {
   }, [breathing]);
 
   const demo = (
-    <div className="skeuo-card rounded-3xl overflow-hidden">
+    <div className="hw-panel rounded-[28px] overflow-hidden">
       <div
         style={{ background: selected.bg, color: selected.text }}
         className="p-8 sm:p-12 transition-all duration-500 flex flex-col items-center justify-center text-center min-h-[290px]"
       >
-        {/* Translucent Glassmorphic / Skeuomorphic Breathing Sphere */}
+        {/* Sculpted Translucent Alabaster Breathing Sphere */}
         <motion.div
           animate={
             breathing && !prefersReducedMotion
@@ -51,7 +52,7 @@ export const InstilllPage: React.FC = () => {
               ? { repeat: Infinity, duration: 8, ease: "easeInOut" }
               : { duration: 0.3 }
           }
-          className="w-28 h-28 rounded-full border border-white/35 flex items-center justify-center backdrop-blur-md bg-white/15 shadow-[inset_0_4px_12px_rgba(255,255,255,0.45),0_12px_28px_rgba(0,0,0,0.28)] mb-6"
+          className="w-28 h-28 rounded-full border border-white/40 flex items-center justify-center backdrop-blur-md bg-white/15 shadow-[inset_0_3px_10px_rgba(255,255,255,0.5),0_14px_30px_rgba(0,0,0,0.28)] mb-6"
         >
           <span className="font-mono text-[11px] uppercase tracking-widest font-bold">
             {breathing ? BREATH_PHASES[phaseIndex] : "Ready"}
@@ -62,20 +63,9 @@ export const InstilllPage: React.FC = () => {
           Living Theme · {selected.code}
         </div>
         <h3 className="font-display text-2xl sm:text-3xl font-bold mt-1">{selected.name}</h3>
-
-        <button
-          type="button"
-          onClick={() => {
-            playSfx("chime");
-            setBreathing((b) => !b);
-          }}
-          className="mt-5 px-5 py-2 rounded-full border border-current/50 bg-white/10 backdrop-blur-sm text-xs font-mono uppercase tracking-wider hover:bg-white/20 active:scale-95 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
-        >
-          {breathing ? "Pause Breath Orb" : "Start Box Breath Preview"}
-        </button>
       </div>
 
-      <div className="bg-[#EFEAE0] p-4 flex flex-wrap items-center justify-center gap-2 border-t border-ink/15">
+      <div className="bg-[#F3F5F8] p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10">
         <SegmentedPillGroup
           layoutGroupId="instilll-theme"
           surface="light"
@@ -88,6 +78,15 @@ export const InstilllPage: React.FC = () => {
             value: t.code,
             label: `${t.code} · ${t.name}`,
           }))}
+        />
+
+        <HardwareToggle
+          label="BREATH"
+          checked={breathing}
+          onChange={(next) => {
+            if (next) playSfx("chime");
+            setBreathing(next);
+          }}
         />
       </div>
     </div>

@@ -5,6 +5,7 @@ import { Camera, Mic, Monitor } from "lucide-react";
 import { SPYCAM_PRO_PROJECT } from "../data/romalabsMergedData";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
 import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
+import { HardwareToggle } from "../components/ui/HardwareControls";
 import { playSfx } from "../lib/sfx";
 
 type CaptureMode = "CAMERA" | "VOICE" | "SCREEN";
@@ -31,7 +32,7 @@ export const SpyCamProPage: React.FC = () => {
       ref={cardRef}
       onPointerMove={handleMove}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-      className="skeuo-chassis rounded-3xl overflow-hidden text-white p-8 sm:p-10"
+      className="hw-chassis-dark rounded-[28px] overflow-hidden text-white p-8 sm:p-10"
     >
       <div className="grid md:grid-cols-12 gap-8 items-center">
         {/* 3D Tilting SC•PRO Viewfinder Shell */}
@@ -39,15 +40,15 @@ export const SpyCamProPage: React.FC = () => {
           animate={prefersReducedMotion ? undefined : { rotateY: tilt.x, rotateX: tilt.y }}
           transition={{ type: "spring", stiffness: 260, damping: 24 }}
           style={{ transformPerspective: 900 }}
-          className="md:col-span-7 rounded-2xl skeuo-chassis p-6 relative"
+          className="md:col-span-7 rounded-2xl hw-chassis-dark p-6 relative"
         >
           <div className="flex items-center justify-between font-mono text-xs mb-6">
             <span className="font-bold tracking-wider">
-              SC<span className="text-amber-400">•</span>PRO
+              SC<span className="text-copper">•</span>PRO
             </span>
             <span className="inline-flex items-center gap-2 text-zinc-300">
               <span
-                className={`skeuo-led ${
+                className={`w-2.5 h-2.5 rounded-full ${
                   recording
                     ? prefersReducedMotion
                       ? "bg-[#DC2626] shadow-[0_0_8px_rgba(220,38,38,0.7)]"
@@ -59,10 +60,10 @@ export const SpyCamProPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="h-44 rounded-xl skeuo-oled flex flex-col items-center justify-center text-center px-4">
-            {mode === "CAMERA" && <Camera className="w-8 h-8 text-amber-400 mb-2" />}
-            {mode === "VOICE" && <Mic className="w-8 h-8 text-amber-400 mb-2" />}
-            {mode === "SCREEN" && <Monitor className="w-8 h-8 text-amber-400 mb-2" />}
+          <div className="h-44 rounded-2xl hw-oled flex flex-col items-center justify-center text-center px-4">
+            {mode === "CAMERA" && <Camera className="w-8 h-8 text-copper mb-2" />}
+            {mode === "VOICE" && <Mic className="w-8 h-8 text-copper mb-2" />}
+            {mode === "SCREEN" && <Monitor className="w-8 h-8 text-copper mb-2" />}
             <span className="font-mono text-xs uppercase tracking-widest text-zinc-200">
               {mode} CAPTURE · ON-DEVICE VAULT
             </span>
@@ -73,23 +74,19 @@ export const SpyCamProPage: React.FC = () => {
 
           <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
-              <span className="skeuo-led bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.65)]" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.65)]" />
               ENCRYPTED LOCAL
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                playSfx("shutter");
-                setRecording((r) => !r);
-              }}
-              className={`px-4 py-1.5 rounded-full font-mono text-xs font-bold transition-all active:translate-y-0.5 ${
-                recording
-                  ? "bg-gradient-to-b from-[#EF4444] to-[#B91C1C] text-white border border-red-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(220,38,38,0.4)]"
-                  : "skeuo-btn-amber"
-              }`}
-            >
-              {recording ? "Stop Preview" : "Test Capture"}
-            </button>
+            <div className="bg-white/10 rounded-full px-3 py-1">
+              <HardwareToggle
+                label="REC"
+                checked={recording}
+                onChange={(next) => {
+                  playSfx("shutter");
+                  setRecording(next);
+                }}
+              />
+            </div>
           </div>
         </motion.div>
 
@@ -120,9 +117,9 @@ export const SpyCamProPage: React.FC = () => {
           <Link
             to="/privacy-policy/spycam-pro"
             onClick={() => playSfx("click")}
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-200 hover:text-white hover:underline"
           >
-            <span className="skeuo-led bg-[#10B981]" />
+            <span className="w-2 h-2 rounded-full bg-copper" />
             Read SpyCam Pro Privacy Policy →
           </Link>
         </div>

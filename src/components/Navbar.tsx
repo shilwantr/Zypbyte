@@ -1,8 +1,8 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { SPRING_SNAPPY, EASE_SILK } from "../lib/motion";
-import { playSfx, toggleSfx, useSfxEnabled } from "../lib/sfx";
+import { SPRING_SNAPPY, EASE_SILK } from "../../lib/motion";
+import { playSfx, toggleSfx, useSfxEnabled } from "../../lib/sfx";
 
 const NAV_LINKS = [
   { label: "inSTILLL", path: "/projects/instilll" },
@@ -18,21 +18,21 @@ export const Navbar: React.FC = () => {
 
   return (
     <motion.header
-      initial={{ y: -18, opacity: 0 }}
+      initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: EASE_SILK }}
       className="fixed top-4 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none"
     >
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-full skeuo-card backdrop-blur-md bg-[#F6F3EC]/92 text-ink max-w-full overflow-x-auto"
+        className="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-full hw-panel backdrop-blur-md bg-[#F8F9FB]/92 text-ink max-w-full overflow-x-auto"
       >
         <Link
           to="/"
           onClick={() => playSfx("click")}
           className="font-display font-bold tracking-tight text-sm sm:text-base flex items-center gap-2 shrink-0 pl-1 pr-1.5"
         >
-          <span className="p-0.5 rounded-lg skeuo-well inline-flex">
+          <span className="p-0.5 rounded-lg hw-well inline-flex">
             <img
               src="/logo-64.png"
               alt="ZypByte Pvt. Ltd. logo"
@@ -44,8 +44,8 @@ export const Navbar: React.FC = () => {
           <span>ZypByte</span>
         </Link>
 
-        {/* Recessed Track for Nav Links */}
-        <div className="flex items-center gap-0.5 p-1 rounded-full skeuo-well text-xs sm:text-sm font-medium shrink-0">
+        {/* Recessed Track Matching Reference Segmented Pill */}
+        <div className="flex items-center gap-0.5 p-1 rounded-full hw-well text-xs sm:text-sm font-medium shrink-0">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.path || pathname.startsWith(`${item.path}/`);
             return (
@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
                   <motion.span
                     layoutId="zypbyte-nav-thumb"
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#EAE4D8] border border-ink/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_4px_rgba(28,27,24,0.12)] -z-10"
+                    className="absolute inset-0 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F1F3F6] border border-[#2D3138]/20 shadow-hw-thumb -z-10"
                   />
                 )}
                 {item.label}
@@ -77,13 +77,13 @@ export const Navbar: React.FC = () => {
           aria-pressed={sfxEnabled}
           aria-label={sfxEnabled ? "Mute tactile sound effects" : "Enable tactile sound effects"}
           title={sfxEnabled ? "SFX On" : "SFX Muted"}
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full skeuo-btn font-mono text-[11px] font-semibold shrink-0"
+          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hw-btn font-mono text-[10px] font-semibold tracking-wider shrink-0"
         >
           <span
-            className={`skeuo-led ${
+            className={`w-2 h-2 rounded-full ${
               sfxEnabled
-                ? "bg-[#10B981] shadow-[0_0_6px_rgba(16,185,129,0.55)]"
-                : "bg-[#A8A29E]"
+                ? "bg-copper shadow-[0_0_6px_rgba(196,101,62,0.55)]"
+                : "bg-[#B8BFC9]"
             }`}
           />
           <span>{sfxEnabled ? "SFX" : "MUTE"}</span>
@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
         <Link
           to="/projects"
           onClick={() => playSfx("click")}
-          className="hidden md:inline-flex items-center text-xs font-bold px-4 py-1.5 rounded-full skeuo-btn-amber shrink-0"
+          className="hidden md:inline-flex items-center text-xs font-semibold px-4 py-1.5 rounded-full hw-btn-dark shrink-0"
         >
           All Projects
         </Link>

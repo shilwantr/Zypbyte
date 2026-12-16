@@ -47,7 +47,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       onMouseLeave={reset}
       style={prefersReducedMotion ? undefined : { x: sx, y: sy }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-      className={`skeuo-btn px-6 py-3 rounded-full font-semibold text-sm text-ink inline-flex items-center gap-2 ${className}`}
+      className={`hw-btn px-6 py-3 rounded-full font-semibold text-sm text-ink inline-flex items-center gap-2 ${className}`}
     >
       {children}
     </motion.button>

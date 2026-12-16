@@ -35,7 +35,7 @@ const ScrollToTop: React.FC = () => {
 const NotFoundPage: React.FC = () => (
   <PageTransition>
     <main className="flex flex-col items-center justify-center px-6 text-center pt-36 pb-24">
-      <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full skeuo-badge mb-4">
+      <span className="font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full hw-badge mb-4 font-semibold">
         404 · Page Not Found
       </span>
       <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink">
@@ -45,10 +45,10 @@ const NotFoundPage: React.FC = () => (
         Head back to the ZypByte studio landing page or explore our full project directory.
       </p>
       <div className="mt-8 flex flex-wrap gap-3 justify-center">
-        <Link to="/" className="skeuo-btn-dark px-5 py-2.5 rounded-full text-sm font-semibold">
+        <Link to="/" className="hw-btn-dark px-5 py-2.5 rounded-full text-sm font-semibold">
           Return Home
         </Link>
-        <Link to="/projects" className="skeuo-btn px-5 py-2.5 rounded-full text-sm font-semibold">
+        <Link to="/projects" className="hw-btn px-5 py-2.5 rounded-full text-sm font-semibold">
           Browse Projects
         </Link>
       </div>

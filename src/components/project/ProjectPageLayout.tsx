@@ -40,7 +40,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
       transition={{ duration: 0.36, ease: EASE_SILK }}
-      className="bg-tactile-desk text-ink"
+      className="bg-hw-canvas text-ink"
     >
       <SEOHead route={seoRoute} jsonLd={softwareSchema} />
 
@@ -58,10 +58,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
         {/* Tactile Hero Header */}
         <header className="space-y-5 pb-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span
-              style={{ backgroundColor: project.secondaryHex }}
-              className="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md border border-ink/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] text-ink"
-            >
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full hw-well text-ink">
               {project.category}
             </span>
             <span className="font-mono text-xs text-inkMuted">zypbyte.com{project.path}</span>
@@ -78,7 +75,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
           {/* Recessed Stat Wells */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
             {project.stats.map((s) => (
-              <div key={s.label} className="skeuo-well rounded-xl p-4">
+              <div key={s.label} className="hw-well rounded-xl p-4">
                 <div className="font-display text-xl font-bold text-ink">{s.value}</div>
                 <div className="font-mono text-[11px] uppercase tracking-wider text-inkMuted mt-1">
                   {s.label}
@@ -88,13 +85,13 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
           </div>
         </header>
 
-        <hr className="skeuo-divider" />
+        <hr className="hw-divider" />
 
         {/* Interactive Product Sandbox */}
         <section className="py-14">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-display text-2xl font-bold text-ink">Interactive Preview</h2>
-            <span className="font-mono text-xs text-inkMuted uppercase tracking-wider px-3 py-1 rounded-full skeuo-well">
+            <span className="font-mono text-xs text-inkMuted uppercase tracking-wider px-3 py-1 rounded-full hw-well">
               Live UI Sandbox
             </span>
           </div>
@@ -118,7 +115,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
           </SpeechBubble>
         </section>
 
-        <hr className="skeuo-divider my-6" />
+        <hr className="hw-divider my-6" />
 
         {/* Tactile Core Highlights Grid */}
         <section className="py-10">
@@ -127,9 +124,9 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
             {project.highlights.map((h, i) => (
               <div
                 key={h.title}
-                className="skeuo-card skeuo-card-interactive rounded-2xl p-6"
+                className="hw-panel hw-panel-interactive rounded-2xl p-6"
               >
-                <span className="font-mono text-xs text-inkMuted px-2 py-0.5 rounded-full skeuo-well">
+                <span className="font-mono text-xs text-inkMuted px-2.5 py-0.5 rounded-full hw-well">
                   0{i + 1}
                 </span>
                 <h3 className="font-display text-lg font-bold text-ink mt-3">{h.title}</h3>
@@ -147,7 +144,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="font-mono text-xs px-3 py-1 rounded-full skeuo-badge text-ink font-medium"
+              className="font-mono text-xs px-3 py-1 rounded-full hw-badge text-ink font-medium"
             >
               {tech}
             </span>
@@ -157,7 +154,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
         {/* Deep-Dive Subpages */}
         {deepDives.length > 0 && (
           <section className="py-10">
-            <hr className="skeuo-divider mb-10" />
+            <hr className="hw-divider mb-10" />
             <h2 className="font-mono text-xs uppercase tracking-widest text-inkMuted mb-5">
               Explore {project.name} Deep Dives
             </h2>
@@ -167,7 +164,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
                   key={sub.path}
                   to={sub.path}
                   onClick={() => playSfx("click")}
-                  className="skeuo-card skeuo-card-interactive rounded-2xl p-4 flex items-center justify-between gap-2"
+                  className="hw-panel hw-panel-interactive rounded-2xl p-4 flex items-center justify-between gap-2"
                 >
                   <span className="font-display font-semibold text-sm text-ink">
                     {sub.h1 ?? sub.title}
@@ -180,7 +177,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
         )}
 
         {/* Next Project Portal */}
-        <hr className="skeuo-divider mt-10 mb-10" />
+        <hr className="hw-divider mt-10 mb-10" />
         <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-inkMuted">
@@ -193,7 +190,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
           <Link
             to={nextProject.path}
             onClick={() => playSfx("click")}
-            className="skeuo-btn-dark inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm"
+            className="hw-btn-dark inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm"
           >
             Visit {nextProject.name}
             <ArrowRight className="w-4 h-4" />

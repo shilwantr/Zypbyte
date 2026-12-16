@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 
 export const SiteFooter: React.FC = () => {
   return (
-    <footer className="bg-gradient-to-b from-[#F4F0E8] to-[#E6E0D4] border-t border-ink/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] text-[#1C1B18]">
+    <footer className="bg-gradient-to-b from-[#F4F6F9] to-[#E9ECF0] border-t border-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-ink">
       <div className="max-w-6xl mx-auto px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-3">
           <Link to="/" className="font-display font-bold text-xl flex items-center gap-2.5">
-            <span className="p-0.5 rounded-lg skeuo-well inline-flex">
+            <span className="p-0.5 rounded-lg hw-well inline-flex">
               <img
                 src="/logo-64.png"
                 alt="ZypByte Pvt. Ltd. logo"

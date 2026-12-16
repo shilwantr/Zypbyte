@@ -39,7 +39,7 @@ export const PrivacyIndexPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
 
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
@@ -53,7 +53,7 @@ export const PrivacyIndexPage: React.FC = () => {
           </Link>
 
           <header className="pb-10">
-            <span className="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full skeuo-badge mb-4 font-semibold">
+            <span className="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full hw-badge mb-4 font-semibold">
               ZypByte Pvt. Ltd. · Legal &amp; Transparency
             </span>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
@@ -62,7 +62,7 @@ export const PrivacyIndexPage: React.FC = () => {
             <p className="mt-4 text-lg text-inkMuted leading-relaxed">
               Plain-English privacy disclosures written to be read, not skimmed past.
             </p>
-            <hr className="skeuo-divider mt-10" />
+            <hr className="hw-divider mt-10" />
           </header>
 
           <div className="grid gap-6 mt-4">
@@ -71,11 +71,11 @@ export const PrivacyIndexPage: React.FC = () => {
                 key={policy.slug}
                 to={`/privacy-policy/${policy.slug}`}
                 onClick={() => playSfx("click")}
-                className="skeuo-card skeuo-card-interactive rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="hw-panel hw-panel-interactive rounded-[24px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-2 font-mono text-xs text-inkMuted mb-2">
-                    <span className="skeuo-led bg-[#10B981] shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
+                    <span className="w-2 h-2 rounded-full bg-copper" />
                     <span>
                       PRODUCT 03 · {policy.category}
                     </span>
@@ -83,7 +83,7 @@ export const PrivacyIndexPage: React.FC = () => {
                   <h2 className="font-display text-2xl font-bold text-ink">{policy.appName}</h2>
                   <p className="text-sm text-inkMuted mt-1 max-w-xl">{policy.tagline}</p>
                 </div>
-                <span className="skeuo-btn-dark inline-flex items-center font-mono text-xs font-bold px-5 py-2.5 rounded-full shrink-0">
+                <span className="hw-btn-dark inline-flex items-center font-mono text-xs font-bold px-5 py-2.5 rounded-full shrink-0">
                   Read Full Policy
                 </span>
               </Link>
@@ -91,7 +91,7 @@ export const PrivacyIndexPage: React.FC = () => {
 
             <div className="grid sm:grid-cols-2 gap-4 pt-2">
               {STUDIO_POLICY_SUMMARIES.map((item) => (
-                <div key={item.name} className="skeuo-card rounded-2xl p-5">
+                <div key={item.name} className="hw-panel rounded-[22px] p-5">
                   <div className="font-mono text-[11px] uppercase tracking-wider text-inkMuted mb-1.5">
                     {item.badge}
                   </div>
@@ -113,7 +113,7 @@ export const SpyCamPrivacyPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
 
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
@@ -133,7 +133,7 @@ export const SpyCamPrivacyPage: React.FC = () => {
               {policy.appName} Privacy Policy
             </h1>
             <p className="mt-4 text-lg text-inkMuted leading-relaxed">{policy.tagline}</p>
-            <hr className="skeuo-divider mt-10" />
+            <hr className="hw-divider mt-10" />
           </header>
 
           <section className="py-8 space-y-4">
@@ -142,7 +142,7 @@ export const SpyCamPrivacyPage: React.FC = () => {
                 {p}
               </p>
             ))}
-            <hr className="skeuo-divider pt-4" />
+            <hr className="hw-divider pt-4" />
           </section>
 
           <div className="space-y-10 py-6">
@@ -181,7 +181,7 @@ export const SpyCamPrivacyPage: React.FC = () => {
             ))}
           </div>
 
-          <section className="skeuo-card rounded-2xl p-6 space-y-3 mt-6">
+          <section className="hw-panel rounded-[24px] p-6 space-y-3 mt-6">
             <div className="grid sm:grid-cols-2 gap-4">
               {policy.contact.map((c) => (
                 <div key={c.label}>
@@ -207,7 +207,7 @@ export const TermsPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
 
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
@@ -221,7 +221,7 @@ export const TermsPage: React.FC = () => {
           </Link>
 
           <header className="pb-10">
-            <span className="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full skeuo-badge mb-4 font-semibold">
+            <span className="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full hw-badge mb-4 font-semibold">
               ZypByte · Legal
             </span>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
@@ -230,7 +230,7 @@ export const TermsPage: React.FC = () => {
             <p className="mt-4 text-lg text-inkMuted leading-relaxed">
               General terms governing ZypByte websites, interactive browser experiments, and studio software.
             </p>
-            <hr className="skeuo-divider mt-10" />
+            <hr className="hw-divider mt-10" />
           </header>
 
           <article className="space-y-8 py-6">

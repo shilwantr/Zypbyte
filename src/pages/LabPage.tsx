@@ -58,13 +58,13 @@ export const LabPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
 
         <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-20">
           <header className="mb-8 sm:mb-12">
-            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full skeuo-badge mb-4 font-semibold">
-              <span className="skeuo-led bg-[#EAB308] shadow-[0_0_6px_rgba(234,179,8,0.5)]" />
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full hw-badge mb-4 font-semibold">
+              <span className="w-2 h-2 rounded-full bg-copper shadow-[0_0_6px_rgba(196,101,62,0.5)]" />
               ZypByte Lab // 002 — Play
             </span>
             <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight">
@@ -83,7 +83,7 @@ export const LabPage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -14 }}
                 transition={{ duration: 0.35, ease: EASE_SILK }}
-                className="skeuo-chassis rounded-3xl p-4 sm:p-8 text-white"
+                className="hw-chassis-dark rounded-[28px] p-4 sm:p-8 text-white"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-6 mb-5 sm:mb-6 border-b border-white/10">
                   <button
@@ -92,7 +92,7 @@ export const LabPage: React.FC = () => {
                       playSfx("switch");
                       setActiveId(null);
                     }}
-                    className="skeuo-btn inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full"
+                    className="hw-btn inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" /> All Experiments
                   </button>
@@ -104,7 +104,7 @@ export const LabPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="w-full flex justify-center rounded-2xl skeuo-oled p-3 sm:p-6">
+                <div className="w-full flex justify-center rounded-2xl hw-oled p-3 sm:p-6">
                   <activeGame.Component />
                 </div>
               </motion.section>
@@ -126,12 +126,12 @@ export const LabPage: React.FC = () => {
                       setActiveId(g.id);
                     }}
                     variants={fadeUpItem}
-                    className="skeuo-card skeuo-card-interactive rounded-2xl p-6 text-left flex flex-col justify-between group"
+                    className="hw-panel hw-panel-interactive rounded-[24px] p-6 text-left flex flex-col justify-between group"
                   >
                     <div>
                       <div className="flex items-center justify-between font-mono text-xs text-inkMuted mb-4">
                         <span>EXPERIMENT {g.number}</span>
-                        <span className="skeuo-led bg-[#10B981] shadow-[0_0_6px_rgba(16,185,129,0.45)]" />
+                        <span className="w-2 h-2 rounded-full bg-copper/80" />
                       </div>
                       <h2 className="font-display text-2xl font-bold text-ink">{g.title}</h2>
                       <p className="text-sm text-inkMuted mt-2 leading-relaxed">{g.tagline}</p>
@@ -151,7 +151,7 @@ export const LabPage: React.FC = () => {
           {/* 2D Sketch Character Cheer */}
           <section className="mt-16 flex flex-col sm:flex-row items-center gap-6">
             <SketchCharacter character="pip" pose="celebrate" size={126} />
-            <SpeechBubble tailSide="left" tag="Workshop Note" accentColor="#0EA5E9" className="flex-1">
+            <SpeechBubble tailSide="left" tag="Workshop Note" accentColor="#C4653E" className="flex-1">
               Every big ZypByte app starts as a small playable experiment like these four—test them right here in your browser!
             </SpeechBubble>
           </section>

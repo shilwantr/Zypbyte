@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
 import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
+import { HardwareDial } from "../components/ui/HardwareControls";
 import { playSfx } from "../lib/sfx";
 
 const TERRAINS = [
@@ -68,7 +69,7 @@ export const AtripscapePage: React.FC = () => {
   };
 
   const demo = (
-    <div className="skeuo-card rounded-3xl overflow-hidden">
+    <div className="hw-panel rounded-[28px] overflow-hidden">
       <motion.div
         key={current.id}
         initial={{ opacity: 0.45, scale: 0.99 }}
@@ -78,28 +79,42 @@ export const AtripscapePage: React.FC = () => {
         className="p-8 sm:p-10 transition-colors duration-300"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <span
-            style={{ backgroundColor: current.accent }}
-            className="inline-flex items-center font-mono text-xs font-bold uppercase px-3 py-1 rounded-md border border-ink/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] text-ink"
-          >
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase px-3 py-1 rounded-full hw-badge text-ink">
+            <span
+              style={{ backgroundColor: current.accent }}
+              className="w-2 h-2 rounded-full"
+            />
             Terrain · {current.label}
           </span>
 
           <button
             type="button"
             onClick={rollDice}
-            className="skeuo-btn-amber px-4 py-1.5 rounded-full text-xs font-mono font-bold"
+            className="hw-btn-dark px-4 py-1.5 rounded-full text-xs font-mono font-semibold"
           >
             Roll the Dice
           </button>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink">{current.trip}</h3>
-        <p className="font-mono text-xs text-inkMuted mt-1">{current.place}</p>
-        <p className="text-base text-ink/85 mt-4 max-w-2xl leading-relaxed">{current.note}</p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink">{current.trip}</h3>
+            <p className="font-mono text-xs text-inkMuted mt-1">{current.place}</p>
+            <p className="text-base text-ink/85 mt-4 leading-relaxed">{current.note}</p>
+          </div>
+
+          <div className="shrink-0 self-center sm:self-auto">
+            <HardwareDial
+              label="TERRAIN"
+              valueLabel={current.label}
+              angleDeg={-120 + activeIdx * 60}
+              onClick={rollDice}
+            />
+          </div>
+        </div>
       </motion.div>
 
-      <div className="bg-[#EFEAE0] p-4 flex flex-wrap items-center justify-center gap-2 border-t border-ink/15">
+      <div className="bg-[#F3F5F8] p-4 flex flex-wrap items-center justify-center gap-2 border-t border-ink/10">
         <SegmentedPillGroup
           layoutGroupId="atripscape-terrain"
           surface="light"

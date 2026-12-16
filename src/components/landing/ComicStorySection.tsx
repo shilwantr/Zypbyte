@@ -16,18 +16,18 @@ const STUDIO_CONCEPTS = [
     tag: "Concept 01 · Tactile Motion",
     title: "60 FPS Physics Over Static Screens",
     dialogue:
-      "Every ZypByte product starts with physical responsiveness—whether it's 147 Compose Canvas games, tactile micro-interactions, or a 60 FPS breathing orb that paces your lungs.",
-    accent: "#EAB308",
+      "Every ZypByte product starts with physical responsiveness—whether it's 147 Compose Canvas games, spring-damped controls, or a 60 FPS breathing orb that paces your lungs.",
+    accent: "#C4653E",
   },
   {
     id: "minimal-comic",
     speaker: "mina" as const,
     pose: "point" as const,
-    tag: "Concept 02 · Tactile + 2D Soul",
-    title: "Machined Precision, Playful Personality",
+    tag: "Concept 02 · Hardware + 2D Soul",
+    title: "Precision Modules, Playful Personality",
     dialogue:
-      "We keep every surface tactile and readable so the craft breathes—then drop in 2D sketch characters and die-cut cardstock notes right where a human explanation helps most.",
-    accent: "#0EA5E9",
+      "We keep every surface alabaster-clean and readable so the craft breathes—then drop in 2D sketch characters and studio notes right where a human explanation helps most.",
+    accent: "#5A9ED4",
   },
   {
     id: "ecosystems",
@@ -37,7 +37,7 @@ const STUDIO_CONCEPTS = [
     title: "Web Shaders & Native Android Systems",
     dialogue:
       "From React + HTML5 Canvas web ecosystems like inSTILLL to native Jetpack Compose apps like SwipePlay and atripscape., everything is built to ship fast and feel unforgettable.",
-    accent: "#10B981",
+    accent: "#2D3138",
   },
 ];
 
@@ -45,12 +45,12 @@ export const ComicStorySection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="relative bg-tactile-desk">
+    <div className="relative bg-hw-canvas">
       {/* Section 1: Sketch Crew Dialogue Walkthrough */}
       <section className="max-w-5xl mx-auto px-6 py-20 sm:py-28">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full skeuo-badge mb-4 text-ink font-semibold">
-            Welcome to the 2D Sketchbook
+          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full hw-badge mb-4 text-ink font-semibold">
+            Welcome to the Studio Deck
           </span>
           <h2 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight">
             How ZypByte Thinks About Software
@@ -124,17 +124,14 @@ export const ComicStorySection: React.FC = () => {
               <Link
                 to={project.path}
                 onClick={() => playSfx("click")}
-                className="group skeuo-card skeuo-card-interactive rounded-2xl p-6 flex flex-col justify-between h-full"
+                className="group hw-panel hw-panel-interactive rounded-[24px] p-6 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span
-                      style={{ backgroundColor: project.secondaryHex }}
-                      className="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-ink/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] text-ink"
-                    >
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full hw-well text-ink">
                       {project.slug}
                     </span>
-                    <span className="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full skeuo-well text-ink">
+                    <span className="font-mono text-[11px] font-semibold text-inkMuted">
                       0{idx + 1}
                     </span>
                   </div>

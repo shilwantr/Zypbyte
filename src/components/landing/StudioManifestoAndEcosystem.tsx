@@ -26,10 +26,10 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
     <div className="max-w-6xl mx-auto px-6 space-y-28 pb-24">
       {/* 1. Kinetic Blur-Reveal Premise */}
       <section>
-        <hr className="skeuo-divider mb-12" />
+        <hr className="hw-divider mb-12" />
         <div className="font-mono text-xs uppercase tracking-[0.2em] text-inkMuted mb-8 flex items-center gap-2.5">
-          <span className="skeuo-led bg-[#EAB308] shadow-[0_0_6px_rgba(234,179,8,0.5)]" />
-          Small Team. Serious Technology. Tactile Products.
+          <span className="w-2 h-2 rounded-full bg-copper shadow-[0_0_6px_rgba(196,101,62,0.5)]" />
+          Small Team. Serious Technology. Precision Products.
         </div>
         <div className="space-y-2">
           {STUDIO_PREMISE_LINES.map((line, i) => (
@@ -41,7 +41,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
               transition={{ duration: 0.48, delay: i * 0.07, ease: EASE_SILK }}
               className={`font-display text-4xl sm:text-6xl font-bold tracking-tight leading-none ${
                 i === 1 || i === 3
-                  ? "text-transparent [-webkit-text-stroke:2px_#1C1B18]"
+                  ? "text-transparent [-webkit-text-stroke:1.75px_#2D3138]"
                   : "text-ink"
               }`}
             >
@@ -49,7 +49,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             </motion.div>
           ))}
         </div>
-        <hr className="skeuo-divider mt-12" />
+        <hr className="hw-divider mt-12" />
       </section>
 
       {/* 2. Three Core Studio Principles */}
@@ -70,11 +70,11 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_SAFE}
               transition={{ delay: idx * 0.08, duration: 0.45, ease: EASE_SILK }}
-              className="skeuo-card rounded-2xl p-6 flex flex-col justify-between"
+              className="hw-panel rounded-[24px] p-6 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between font-mono text-xs text-inkMuted mb-6">
                 <span>{item.number} / 03</span>
-                <span className="skeuo-led bg-[#0EA5E9] shadow-[0_0_6px_rgba(14,165,233,0.45)]" />
+                <span className="w-2 h-2 rounded-full bg-copper/80" />
               </div>
               <div>
                 <h4 className="font-display text-xl font-bold text-ink">{item.name}</h4>
@@ -103,7 +103,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
 
         <div
           onPointerLeave={() => setActiveNode(null)}
-          className="relative h-[420px] sm:h-[460px] rounded-3xl skeuo-well overflow-hidden"
+          className="relative h-[420px] sm:h-[460px] rounded-[28px] hw-screen overflow-hidden"
         >
           <svg
             viewBox="0 0 100 100"
@@ -117,15 +117,15 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
                 y1="50"
                 x2={node.x}
                 y2={node.y}
-                stroke="#1C1B18"
+                stroke={activeNode === i ? "#C4653E" : "#2D3138"}
                 strokeWidth={activeNode === i ? "0.65" : "0.28"}
                 strokeOpacity={activeNode === null || activeNode === i ? 0.55 : 0.14}
               />
             ))}
           </svg>
 
-          {/* Center ZypByte Machined Core Medallion */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-full skeuo-chassis text-white text-center flex items-center gap-2.5 z-10">
+          {/* Center ZypByte Core */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-full hw-btn-dark text-center flex items-center gap-2.5 z-10 pointer-events-none">
             <img
               src="/logo-64.png"
               alt="ZypByte logo"
@@ -135,7 +135,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             />
             <div className="text-left">
               <div className="font-display font-bold text-sm tracking-tight">ZYPBYTE</div>
-              <div className="font-mono text-[9px] uppercase tracking-widest text-sky-300">
+              <div className="font-mono text-[9px] uppercase tracking-widest text-zinc-300">
                 Pvt. Ltd.
               </div>
             </div>
@@ -162,7 +162,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
                 transition={SPRING_SNAPPY}
                 style={{ left: `${node.x}%`, top: `${node.y}%` }}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold ${
-                  isSelected ? "skeuo-btn-amber z-20" : "skeuo-btn z-10"
+                  isSelected ? "hw-btn-dark z-20" : "hw-btn z-10"
                 }`}
               >
                 {node.label}
@@ -176,7 +176,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: EASE_SILK }}
-            className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto skeuo-card rounded-xl px-4 py-2.5"
+            className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto hw-panel rounded-xl px-4 py-2.5"
           >
             <span className="font-mono text-[10px] uppercase tracking-widest text-inkMuted block">
               {activeNode !== null
@@ -201,15 +201,12 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
           <h3 className="font-display text-3xl font-bold text-ink">Upcoming Products</h3>
           <div className="space-y-3 pt-2">
             {UPCOMING_PRODUCTS.map((p) => (
-              <div
-                key={p.number}
-                className="skeuo-card rounded-2xl p-4"
-              >
+              <div key={p.number} className="hw-panel rounded-[20px] p-4">
                 <div className="flex items-center justify-between font-mono text-[11px] text-inkMuted">
                   <span>
                     {p.number} · {p.category}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full skeuo-well text-ink font-semibold text-[10px]">
+                  <span className="px-2.5 py-0.5 rounded-full hw-well text-ink font-semibold text-[10px]">
                     {p.status}
                   </span>
                 </div>
@@ -231,18 +228,18 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
             <Link
               to="/lab"
               onClick={() => playSfx("click")}
-              className="skeuo-btn px-4 py-2 rounded-full text-xs font-mono font-bold inline-flex items-center gap-2"
+              className="hw-btn px-4 py-2 rounded-full text-xs font-mono font-bold inline-flex items-center gap-2"
             >
-              <span className="skeuo-led bg-[#10B981]" />
+              <span className="w-2 h-2 rounded-full bg-copper" />
               Play 4 Lab Games
             </Link>
           </div>
 
-          <div className="skeuo-card rounded-2xl divide-y divide-ink/10 overflow-hidden">
+          <div className="hw-panel rounded-[24px] divide-y divide-ink/10 overflow-hidden">
             {LAB_EXPERIMENTS.map((exp) => (
               <div
                 key={exp.number}
-                className="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-white/40 transition-colors"
+                className="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-white/50 transition-colors"
               >
                 <div className="flex items-center gap-4">
                   <span className="font-mono text-xs text-inkMuted">{exp.number}</span>
@@ -251,7 +248,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
                   </span>
                   <span className="text-sm text-inkMuted">{exp.detail}</span>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full skeuo-well text-ink shrink-0 font-semibold">
+                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full hw-well text-ink shrink-0 font-semibold">
                   {exp.status}
                 </span>
               </div>

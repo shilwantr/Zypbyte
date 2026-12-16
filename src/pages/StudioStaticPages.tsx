@@ -26,7 +26,7 @@ const StudioHeader: React.FC<{ eyebrow: string; title: string; subtitle: string 
     <div className="font-mono text-xs uppercase tracking-[0.2em] text-inkMuted mb-3">{eyebrow}</div>
     <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">{title}</h1>
     <p className="mt-4 text-lg sm:text-xl text-inkMuted max-w-3xl leading-relaxed">{subtitle}</p>
-    <hr className="skeuo-divider mt-10" />
+    <hr className="hw-divider mt-10" />
   </header>
 );
 
@@ -42,7 +42,7 @@ export const ProjectsIndexPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} jsonLd={collectionSchema} />
         <main className="max-w-5xl mx-auto px-6 pt-28 pb-24">
           <StudioHeader
@@ -55,13 +55,10 @@ export const ProjectsIndexPage: React.FC = () => {
             {ZYPBYTE_PROJECTS.map((project) => {
               const subpages = ALL_SEO_ROUTES.filter((r) => r.parentProject === project.slug);
               return (
-                <section key={project.slug} className="skeuo-card rounded-3xl p-6 sm:p-8">
+                <section key={project.slug} className="hw-panel rounded-[28px] p-6 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-ink/10">
                     <div>
-                      <span
-                        style={{ backgroundColor: project.secondaryHex }}
-                        className="inline-block font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-md border border-ink/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] text-ink mb-2"
-                      >
+                      <span className="inline-block font-mono text-[11px] font-semibold uppercase px-3 py-0.5 rounded-full hw-well text-ink mb-2">
                         {project.category}
                       </span>
                       <h2 className="font-display text-3xl font-bold text-ink">{project.name}</h2>
@@ -70,7 +67,7 @@ export const ProjectsIndexPage: React.FC = () => {
                     <Link
                       to={project.path}
                       onClick={() => playSfx("click")}
-                      className="skeuo-btn-dark inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-semibold shrink-0"
+                      className="hw-btn-dark inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-semibold shrink-0"
                     >
                       Open {project.name}
                     </Link>
@@ -82,7 +79,7 @@ export const ProjectsIndexPage: React.FC = () => {
                         key={sub.path}
                         to={sub.path}
                         onClick={() => playSfx("click")}
-                        className="p-3.5 rounded-xl skeuo-well hover:brightness-[0.98] flex items-center justify-between gap-2 transition-all"
+                        className="p-3.5 rounded-xl hw-well hover:brightness-[0.98] flex items-center justify-between gap-2 transition-all"
                       >
                         <span className="font-display text-sm font-semibold text-ink">
                           {sub.h1 ?? sub.title}
@@ -105,7 +102,7 @@ export const AboutPage: React.FC = () => {
   const route = getSeoRoute("/about")!;
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
           <StudioHeader
@@ -122,13 +119,13 @@ export const AboutPage: React.FC = () => {
           </section>
 
           <div className="grid sm:grid-cols-2 gap-6 py-6">
-            <div className="skeuo-card rounded-2xl p-6">
+            <div className="hw-panel rounded-[24px] p-6">
               <h2 className="font-display text-xl font-bold text-ink">Sensory Web &amp; Shaders</h2>
               <p className="text-sm text-inkMuted mt-2 leading-relaxed">
                 We craft custom HTML5 Canvas and Framer Motion experiences that run at 60 FPS with zero heavy video payloads and strict reduced-motion accessibility.
               </p>
             </div>
-            <div className="skeuo-card rounded-2xl p-6">
+            <div className="hw-panel rounded-[24px] p-6">
               <h2 className="font-display text-xl font-bold text-ink">Native Android &amp; Privacy</h2>
               <p className="text-sm text-inkMuted mt-2 leading-relaxed">
                 On Android, we build custom Jetpack Compose Canvas engines and local-first utilities powering SwipePlay, SpyCam Pro, and atripscape.
@@ -140,14 +137,14 @@ export const AboutPage: React.FC = () => {
             <Link
               to="/projects"
               onClick={() => playSfx("click")}
-              className="skeuo-btn-dark px-5 py-2.5 rounded-full text-sm font-semibold"
+              className="hw-btn-dark px-5 py-2.5 rounded-full text-sm font-semibold"
             >
               Explore All Projects
             </Link>
             <Link
               to="/craft"
               onClick={() => playSfx("click")}
-              className="skeuo-btn px-5 py-2.5 rounded-full text-sm font-semibold"
+              className="hw-btn px-5 py-2.5 rounded-full text-sm font-semibold"
             >
               Read About Our Craft
             </Link>
@@ -162,7 +159,7 @@ export const CraftPage: React.FC = () => {
   const route = getSeoRoute("/craft")!;
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
           <StudioHeader
@@ -179,19 +176,19 @@ export const CraftPage: React.FC = () => {
           </section>
 
           <div className="space-y-6 py-4">
-            <div className="skeuo-card rounded-2xl p-6">
+            <div className="hw-panel rounded-[24px] p-6">
               <h2 className="font-display text-xl font-bold text-ink">1. Procedural Ambient Canvases</h2>
               <p className="text-sm text-inkMuted mt-2 leading-relaxed">
                 In inSTILLL&apos;s 11 Living Canvas worlds and The Lab&apos;s browser games, our web graphics cap DPR cleanly and respect <code>prefers-reduced-motion</code>.
               </p>
             </div>
-            <div className="skeuo-card rounded-2xl p-6">
+            <div className="hw-panel rounded-[24px] p-6">
               <h2 className="font-display text-xl font-bold text-ink">2. Zero-Latency Vertical Game Feeds</h2>
               <p className="text-sm text-inkMuted mt-2 leading-relaxed">
                 SwipePlay&apos;s 147 mini-games share a unified Jetpack Compose Canvas host that activates physics only for the visible page.
               </p>
             </div>
-            <div className="skeuo-card rounded-2xl p-6">
+            <div className="hw-panel rounded-[24px] p-6">
               <h2 className="font-display text-xl font-bold text-ink">3. Local-First Privacy &amp; Dynamic Tokens</h2>
               <p className="text-sm text-inkMuted mt-2 leading-relaxed">
                 SpyCam Pro keeps recordings 100% on-device, while SwipePlay and atripscape. swap entire color, border, and shadow palettes cleanly via immutable theme tokens.
@@ -245,7 +242,7 @@ export const FaqPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} jsonLd={faqSchema} />
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
           <StudioHeader
@@ -256,7 +253,7 @@ export const FaqPage: React.FC = () => {
 
           <div className="space-y-4 mt-8">
             {FAQ_ITEMS.map((item) => (
-              <div key={item.q} className="skeuo-card rounded-2xl p-6">
+              <div key={item.q} className="hw-panel rounded-[22px] p-6">
                 <h2 className="font-display text-lg font-bold text-ink">{item.q}</h2>
                 <p className="text-sm sm:text-base text-inkMuted mt-2 leading-relaxed">{item.a}</p>
               </div>
@@ -272,7 +269,7 @@ export const ContactPage: React.FC = () => {
   const route = getSeoRoute("/contact")!;
   return (
     <PageTransition>
-      <div className="bg-tactile-desk text-ink">
+      <div className="bg-hw-canvas text-ink">
         <SEOHead route={route} />
         <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
           <StudioHeader
@@ -288,7 +285,7 @@ export const ContactPage: React.FC = () => {
             </SpeechBubble>
           </section>
 
-          <div className="skeuo-card rounded-3xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="hw-panel rounded-[28px] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <div className="font-mono text-xs uppercase tracking-widest text-inkMuted">
                 Studio Email
@@ -301,7 +298,7 @@ export const ContactPage: React.FC = () => {
             <a
               href="mailto:care@zypbyte.com"
               onClick={() => playSfx("click")}
-              className="skeuo-btn-dark inline-flex items-center px-6 py-3 rounded-full text-sm font-semibold"
+              className="hw-btn-dark inline-flex items-center px-6 py-3 rounded-full text-sm font-semibold"
             >
               Email ZypByte
             </a>

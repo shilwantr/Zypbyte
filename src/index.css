@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --desk-base: #ece7dd;
-  --surface-top: #faf7f1;
-  --surface-bottom: #eee9df;
-  --well-bg: #dfd9cc;
-  --bevel-edge: #cec6b6;
-  --ink-primary: #1c1b18;
-  --ink-muted: #57534e;
+  --hw-canvas: #eceef1;
+  --hw-surface-top: #fcfdfe;
+  --hw-surface-bottom: #f3f5f8;
+  --hw-well: #dce0e6;
+  --hw-graphite: #2d3138;
+  --hw-muted: #6b7280;
+  --hw-copper: #c4653e;
 }
 
 @layer base {
   html {
-    background-color: var(--desk-base);
-    color: var(--ink-primary);
+    background-color: var(--hw-canvas);
+    color: var(--hw-graphite);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -25,207 +25,183 @@
   }
 }
 
-/* Subtle matte paperboard grain — replaces flat Ben-Day halftone dots */
-.bg-tactile-desk {
-  background-color: var(--desk-base);
+/* Bead-blasted matte studio surface — replaces flat Ben-Day halftone dots */
+.bg-hw-canvas {
+  background-color: var(--hw-canvas);
   background-image:
-    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.55), transparent 52%),
-    radial-gradient(circle at 85% 12%, rgba(234, 179, 8, 0.08), transparent 44%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.032'/%3E%3C/svg%3E");
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 58%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
 }
 
-/* Raised tactile cardstock / anodized studio panel */
-.skeuo-card {
-  background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface-bottom) 100%);
-  border: 1px solid rgba(28, 27, 24, 0.14);
+/* Sculpted alabaster hardware module */
+.hw-panel {
+  background: linear-gradient(180deg, var(--hw-surface-top) 0%, var(--hw-surface-bottom) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(28, 27, 24, 0.07),
-    0 2px 4px rgba(28, 27, 24, 0.07),
-    0 10px 24px -6px rgba(28, 27, 24, 0.12);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(45, 49, 56, 0.04),
+    0 2px 6px rgba(30, 36, 48, 0.05),
+    0 16px 36px -10px rgba(30, 36, 48, 0.11);
   transition:
-    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease;
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .skeuo-card-interactive:hover {
+  .hw-panel-interactive:hover {
     transform: translateY(-3px);
-    border-color: rgba(28, 27, 24, 0.22);
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-      inset 0 -1px 0 rgba(28, 27, 24, 0.08),
-      0 6px 12px rgba(28, 27, 24, 0.08),
-      0 18px 34px -10px rgba(28, 27, 24, 0.16);
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(45, 49, 56, 0.05),
+      0 6px 14px rgba(30, 36, 48, 0.06),
+      0 22px 44px -12px rgba(30, 36, 48, 0.14);
   }
 
-  .skeuo-card-interactive:active {
+  .hw-panel-interactive:active {
     transform: translateY(0px) scale(0.992);
     box-shadow:
-      inset 0 2px 4px rgba(28, 27, 24, 0.10),
-      0 1px 2px rgba(28, 27, 24, 0.08);
+      inset 0 2px 5px rgba(30, 36, 48, 0.08),
+      0 2px 6px rgba(30, 36, 48, 0.06);
   }
 }
 
-/* Recessed milled well / tray / stat groove */
-.skeuo-well {
-  background: linear-gradient(180deg, #dad3c5 0%, #e5dfd2 100%);
-  border: 1px solid rgba(28, 27, 24, 0.12);
+/* Recessed slate groove (pill tracks, stat bays, slider slots) */
+.hw-well {
+  background: linear-gradient(180deg, #d7dbe2 0%, #e1e4ea 100%);
+  border: 1px solid rgba(45, 49, 56, 0.06);
   box-shadow:
-    inset 0 2px 5px rgba(28, 27, 24, 0.15),
-    inset 0 1px 2px rgba(28, 27, 24, 0.10),
-    0 1px 0 rgba(255, 255, 255, 0.8);
+    inset 0 2px 5px rgba(30, 36, 48, 0.13),
+    inset 0 1px 2px rgba(30, 36, 48, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
-/* Physical mechanical push-button (Light Keycap) */
-.skeuo-btn {
-  background: linear-gradient(180deg, #fcfaf6 0%, #ebe5d9 100%);
-  color: var(--ink-primary);
-  border: 1px solid rgba(28, 27, 24, 0.20);
+/* Recessed matte LCD screen */
+.hw-screen {
+  background: linear-gradient(180deg, #dde1e7 0%, #e7eaef 55%, #d6dbe2 100%);
+  border: 1px solid rgba(45, 49, 56, 0.10);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(28, 27, 24, 0.08),
-    0 3px 0 #c7bfb0,
-    0 6px 12px -2px rgba(28, 27, 24, 0.14);
+    inset 0 3px 8px rgba(30, 36, 48, 0.14),
+    inset 0 1px 2px rgba(30, 36, 48, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Sculpted white tactile push-button */
+.hw-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f3f6 100%);
+  color: var(--hw-graphite);
+  border: 1px solid rgba(45, 49, 56, 0.22);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 2px 0 rgba(45, 49, 56, 0.14),
+    0 6px 14px -3px rgba(30, 36, 48, 0.14);
   transition:
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.hw-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(45, 49, 56, 0.36);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 3px 0 rgba(45, 49, 56, 0.16),
+    0 10px 18px -4px rgba(30, 36, 48, 0.17);
+}
+
+.hw-btn:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 4px rgba(30, 36, 48, 0.12),
+    0 1px 0 rgba(45, 49, 56, 0.14);
+}
+
+/* Primary charcoal-graphite hardware button */
+.hw-btn-dark {
+  background: linear-gradient(180deg, #3c414a 0%, #272b32 100%);
+  color: #f9fafb;
+  border: 1px solid #1e2127;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 2.5px 0 #16181d,
+    0 8px 18px -4px rgba(30, 36, 48, 0.32);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 180ms ease;
 }
 
-.skeuo-btn:hover {
-  filter: brightness(1.02);
+.hw-btn-dark:hover {
+  filter: brightness(1.07);
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(28, 27, 24, 0.08),
-    0 4px 0 #c7bfb0,
-    0 9px 16px -3px rgba(28, 27, 24, 0.17);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 3.5px 0 #16181d,
+    0 12px 22px -4px rgba(30, 36, 48, 0.36);
 }
 
-.skeuo-btn:active {
-  transform: translateY(2px);
+.hw-btn-dark:active {
+  transform: translateY(1.5px);
   box-shadow:
-    inset 0 2px 4px rgba(28, 27, 24, 0.14),
-    0 1px 0 #c7bfb0,
-    0 2px 4px rgba(28, 27, 24, 0.12);
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 #16181d;
 }
 
-/* Physical mechanical push-button (Dark Anodized Graphite Keycap) */
-.skeuo-btn-dark {
-  background: linear-gradient(180deg, #353430 0%, #1d1c19 100%);
-  color: #faf7f1;
-  border: 1px solid #12110f;
+/* Soft recessed circular button halo */
+.hw-circle-btn {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef0f4 70%, #e4e7ec 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 3px 0 #0b0a09,
-    0 8px 16px -4px rgba(28, 27, 24, 0.34);
-  transition:
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 180ms ease;
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    0 3px 8px rgba(30, 36, 48, 0.10),
+    0 1px 2px rgba(30, 36, 48, 0.08);
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
-.skeuo-btn-dark:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+.hw-circle-btn:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 5px rgba(30, 36, 48, 0.16);
+}
+
+/* Compact engraved pill badge */
+.hw-badge {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f3f6 100%);
+  border: 1px solid rgba(45, 49, 56, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 4px 0 #0b0a09,
-    0 12px 22px -4px rgba(28, 27, 24, 0.38);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(30, 36, 48, 0.06);
 }
 
-.skeuo-btn-dark:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.5),
-    0 1px 0 #0b0a09,
-    0 2px 4px rgba(28, 27, 24, 0.25);
-}
-
-/* Physical Enamel Amber Accent Button */
-.skeuo-btn-amber {
-  background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
-  color: #1c1b18;
-  border: 1px solid #b47b04;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0 rgba(146, 64, 14, 0.24),
-    0 3px 0 #a16207,
-    0 6px 14px -3px rgba(161, 98, 7, 0.28);
-  transition:
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 180ms ease;
-}
-
-.skeuo-btn-amber:hover {
-  filter: brightness(1.03);
-  transform: translateY(-1px);
-}
-
-.skeuo-btn-amber:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 2px 4px rgba(146, 64, 14, 0.28),
-    0 1px 0 #a16207;
-}
-
-/* Stamped physical enamel tag / label pill */
-.skeuo-badge {
-  background: linear-gradient(180deg, #ffffff 0%, #ede8dc 100%);
-  border: 1px solid rgba(28, 27, 24, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(28, 27, 24, 0.08);
-}
-
-/* Brushed dark aluminum hardware chassis (Lab & SpyCam Pro) */
-.skeuo-chassis {
-  background: linear-gradient(180deg, #2b2b30 0%, #1b1b1f 100%);
+/* Dark anodized chassis (for SpyCam Pro viewfinder & active Lab viewport) */
+.hw-chassis-dark {
+  background: linear-gradient(180deg, #2e323a 0%, #202329 100%);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
-    0 18px 40px -12px rgba(15, 15, 18, 0.45);
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 18px 40px -12px rgba(20, 24, 32, 0.36);
 }
 
-/* Recessed OLED glass viewport with subtle diagonal glass reflection */
-.skeuo-oled {
+.hw-oled {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
-    linear-gradient(180deg, #0d0d10 0%, #141418 100%);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 46%),
+    linear-gradient(180deg, #121418 0%, #191c22 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
-    inset 0 3px 10px rgba(0, 0, 0, 0.72),
+    inset 0 3px 10px rgba(0, 0, 0, 0.65),
     0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Hardware status LED dot */
-.skeuo-led {
-  position: relative;
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.75),
-    0 0 0 1.5px rgba(28, 27, 24, 0.16);
-}
-
-/* Physical engraved divider line (groove + bottom highlight) */
-.skeuo-divider {
+/* Precision engraved divider groove */
+.hw-divider {
   height: 2px;
   border: 0;
   background: linear-gradient(
     180deg,
-    rgba(28, 27, 24, 0.14) 0%,
-    rgba(28, 27, 24, 0.14) 50%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(255, 255, 255, 0.85) 100%
+    rgba(30, 36, 48, 0.10) 0%,
+    rgba(30, 36, 48, 0.10) 50%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.92) 100%
   );
 }
 

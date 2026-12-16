@@ -26,8 +26,8 @@ export function SegmentedPillGroup<T extends string>({
 
   const trackClass =
     surface === "dark"
-      ? "bg-[#121216] border border-white/10 shadow-[inset_0_2px_6px_rgba(0,0,0,0.75)]"
-      : "skeuo-well";
+      ? "bg-[#16181D] border border-white/10 shadow-[inset_0_2px_6px_rgba(0,0,0,0.72)]"
+      : "hw-well";
 
   return (
     <div
@@ -39,16 +39,16 @@ export function SegmentedPillGroup<T extends string>({
         const textClass =
           surface === "dark"
             ? active
-              ? "text-ink font-bold"
+              ? "text-ink font-semibold"
               : "text-zinc-300 hover:text-white"
             : active
-            ? "text-ink font-bold"
+            ? "text-ink font-semibold"
             : "text-inkMuted hover:text-ink";
 
         const thumbClass =
           surface === "dark"
-            ? "bg-gradient-to-b from-[#FDE047] to-[#EAB308] border border-[#A16207] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_2px_6px_rgba(0,0,0,0.4)]"
-            : "bg-gradient-to-b from-[#FFFFFF] to-[#EAE4D8] border border-ink/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_5px_rgba(28,27,24,0.14)]";
+            ? "bg-gradient-to-b from-[#FFFFFF] to-[#E6E9EE] border border-white/40 shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+            : "bg-gradient-to-b from-[#FFFFFF] to-[#F1F3F6] border border-[#2D3138]/28 shadow-hw-thumb";
 
         return (
           <motion.button
@@ -58,9 +58,7 @@ export function SegmentedPillGroup<T extends string>({
             aria-checked={active}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
             onClick={() => {
-              if (!active) {
-                playSfx("switch");
-              }
+              if (!active) playSfx("switch");
               onChange(opt.value);
             }}
             className={`relative px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors z-10 ${textClass}`}
