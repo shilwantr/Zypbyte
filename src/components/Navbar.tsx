@@ -21,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiquidMode = false }) => {
     >
       <nav
         aria-label="Primary Navigation"
-        className={`pointer-events-auto flex items-center gap-2 sm:gap-5 px-4 sm:px-6 py-2.5 rounded-full transition-all duration-300 ${
+        className={`pointer-events-auto flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-2 rounded-full max-w-full overflow-x-auto transition-all duration-300 ${
           isLiquidMode
             ? "bg-white/15 backdrop-blur-md border border-white/30 text-white shadow-lg"
             : "bg-white border-2 border-ink text-ink shadow-comic-sm"

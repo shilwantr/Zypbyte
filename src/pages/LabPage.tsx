@@ -58,8 +58,8 @@ export const LabPage: React.FC = () => {
       <SEOHead route={route} />
       <Navbar isLiquidMode={false} />
 
-      <main className="max-w-5xl mx-auto px-6 pt-28 pb-24">
-        <header className="mb-12">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20">
+        <header className="mb-8 sm:mb-12">
           <span className="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 bg-[#FACC15] border-2 border-ink shadow-comic-sm mb-4">
             ZypByte Lab // 002 — Play
           </span>
@@ -78,9 +78,9 @@ export const LabPage: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -18 }}
-              className="comic-card rounded-2xl p-6 sm:p-8 bg-[#0B0B0A] text-white"
+              className="comic-card rounded-2xl p-4 sm:p-8 bg-[#0B0B0A] text-white"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-zinc-800">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-6 mb-5 sm:mb-6 border-b border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setActiveId(null)}
@@ -88,11 +88,11 @@ export const LabPage: React.FC = () => {
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> All Experiments
                 </button>
-                <h2 className="font-display text-2xl font-bold text-white">{activeGame.title}</h2>
-                <span className="font-mono text-xs text-zinc-400">{activeGame.hint}</span>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-white">{activeGame.title}</h2>
+                <span className="font-mono text-[11px] sm:text-xs text-zinc-400">{activeGame.hint}</span>
               </div>
 
-              <div className="flex justify-center">
+              <div className="w-full flex justify-center">
                 <activeGame.Component />
               </div>
             </motion.section>
