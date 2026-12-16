@@ -52,7 +52,7 @@ export const InstilllPage: React.FC = () => {
               ? { repeat: Infinity, duration: 8, ease: "easeInOut" }
               : { duration: 0.3 }
           }
-          className="w-28 h-28 rounded-full border border-white/40 flex items-center justify-center backdrop-blur-md bg-white/15 shadow-[inset_0_3px_10px_rgba(255,255,255,0.5),0_14px_30px_rgba(0,0,0,0.28)] mb-6"
+          className="w-28 h-28 rounded-full border-2 border-current flex items-center justify-center bg-white/10 mb-6"
         >
           <span className="font-mono text-[11px] uppercase tracking-widest font-bold">
             {breathing ? BREATH_PHASES[phaseIndex] : "Ready"}

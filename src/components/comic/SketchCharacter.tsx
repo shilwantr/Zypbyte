@@ -56,7 +56,7 @@ export const SketchCharacter: React.FC<SketchCharacterProps> = ({
         viewBox="0 0 160 170"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="ink-wobble overflow-visible drop-shadow-[0_12px_16px_rgba(30,36,48,0.12)]"
+        className="ink-wobble overflow-visible"
         animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
         transition={
           prefersReducedMotion ? undefined : { repeat: Infinity, duration: 3.8, ease: "easeInOut" }

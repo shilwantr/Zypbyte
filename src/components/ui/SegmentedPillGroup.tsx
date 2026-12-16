@@ -26,7 +26,7 @@ export function SegmentedPillGroup<T extends string>({
 
   const trackClass =
     surface === "dark"
-      ? "bg-[#16181D] border border-white/10 shadow-[inset_0_2px_6px_rgba(0,0,0,0.72)]"
+      ? "bg-[#16181D] border border-white/15"
       : "hw-well";
 
   return (
@@ -47,8 +47,8 @@ export function SegmentedPillGroup<T extends string>({
 
         const thumbClass =
           surface === "dark"
-            ? "bg-gradient-to-b from-[#FFFFFF] to-[#E6E9EE] border border-white/40 shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
-            : "bg-gradient-to-b from-[#FFFFFF] to-[#F1F3F6] border border-[#2D3138]/28 shadow-hw-thumb";
+            ? "bg-white border border-white"
+            : "bg-white border border-[#2D3138]/25";
 
         return (
           <motion.button

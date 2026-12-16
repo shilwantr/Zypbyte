@@ -31,7 +31,7 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
         <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink px-2.5 py-1 rounded-full hw-well mb-3">
           <span
             style={{ backgroundColor: accentColor }}
-            className="w-2 h-2 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)]"
+            className="w-2 h-2 rounded-full"
           />
           {tag}
         </span>
@@ -39,13 +39,13 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
 
       <div className="font-comic text-xl sm:text-2xl text-ink leading-snug">{children}</div>
 
-      {/* Subtle Sculpted Card Tail */}
+      {/* Flat 2D Card Tail */}
       <div
         aria-hidden="true"
-        className={`hidden sm:block absolute top-8 w-4 h-4 bg-[#F7F8FA] rotate-45 ${
+        className={`hidden sm:block absolute top-8 w-4 h-4 bg-[#FCFDFE] rotate-45 ${
           tailSide === "left"
-            ? "-left-2 border-l border-b border-white/80 shadow-[-3px_3px_6px_rgba(30,36,48,0.05)]"
-            : "-right-2 border-r border-t border-white/80 shadow-[3px_-3px_6px_rgba(30,36,48,0.05)]"
+            ? "-left-2 border-l border-b border-[#D5D9E1]"
+            : "-right-2 border-r border-t border-[#D5D9E1]"
         }`}
       />
     </motion.div>

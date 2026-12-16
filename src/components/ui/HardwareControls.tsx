@@ -32,16 +32,16 @@ export const HardwareToggle: React.FC<HardwareToggleProps> = ({
         {label}
       </span>
       <span
-        className={`relative w-11 h-6 rounded-full p-0.5 transition-colors duration-200 flex items-center ${
+        className={`relative w-11 h-6 rounded-full p-0.5 transition-colors duration-200 flex items-center border ${
           checked
-            ? "bg-[#2D3138] shadow-[inset_0_2px_4px_rgba(0,0,0,0.45),0_1px_0_rgba(255,255,255,0.9)]"
-            : "bg-[#D5D9E0] shadow-[inset_0_2px_4px_rgba(30,36,48,0.16),0_1px_0_rgba(255,255,255,0.95)]"
+            ? "bg-[#2D3138] border-[#2D3138]"
+            : "bg-[#DCE0E6] border-[#C5CBD4]"
         }`}
       >
         <motion.span
           layout
           transition={prefersReducedMotion ? { duration: 0.1 } : SPRING_SNAPPY}
-          className={`w-5 h-5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#EAECEF] border border-[#2D3138]/15 shadow-[inset_0_1px_0_#FFFFFF,0_2px_4px_rgba(30,36,48,0.22)] ${
+          className={`w-5 h-5 rounded-full bg-white border border-[#2D3138]/20 ${
             checked ? "ml-auto" : "mr-auto"
           }`}
         />
@@ -104,12 +104,12 @@ export const HardwareDial: React.FC<HardwareDialProps> = ({
           })}
         </svg>
 
-        {/* Raised Alabaster Dial Face with Graphite Rim */}
+        {/* Flat 2D Dial Face with Graphite Rim */}
         <motion.div
           animate={{ rotate: angleDeg }}
           transition={prefersReducedMotion ? { duration: 0.1 } : SPRING_SNAPPY}
           style={{ width: size, height: size }}
-          className="relative rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F2F4F7] border-[1.5px] border-[#3A3F47] shadow-hw-knob flex items-start justify-center pt-2.5 group-hover:scale-[1.02] transition-transform"
+          className="relative rounded-full bg-white border-[1.5px] border-[#2D3138] flex items-start justify-center pt-2.5 group-hover:bg-[#F3F5F8] transition-colors"
         >
           {/* Indicator Pip */}
           <span className="w-1.5 h-3 rounded-full bg-[#2D3138]" />

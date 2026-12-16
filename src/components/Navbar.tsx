@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
                   <motion.span
                     layoutId="zypbyte-nav-thumb"
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F1F3F6] border border-[#2D3138]/20 shadow-hw-thumb -z-10"
+                    className="absolute inset-0 rounded-full bg-white border border-[#2D3138]/20 -z-10"
                   />
                 )}
                 {item.label}

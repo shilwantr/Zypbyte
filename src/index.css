@@ -4,9 +4,8 @@
 
 :root {
   --hw-canvas: #eceef1;
-  --hw-surface-top: #fcfdfe;
-  --hw-surface-bottom: #f3f5f8;
-  --hw-well: #dce0e6;
+  --hw-surface: #fcfdfe;
+  --hw-well: #e2e5eb;
   --hw-graphite: #2d3138;
   --hw-muted: #6b7280;
   --hw-copper: #c4653e;
@@ -25,184 +24,120 @@
   }
 }
 
-/* Bead-blasted matte studio surface — replaces flat Ben-Day halftone dots */
+/* Flat matte 2D studio canvas */
 .bg-hw-canvas {
   background-color: var(--hw-canvas);
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 58%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
 }
 
-/* Sculpted alabaster hardware module */
+/* Crisp flat 2D card / module */
 .hw-panel {
-  background: linear-gradient(180deg, var(--hw-surface-top) 0%, var(--hw-surface-bottom) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(45, 49, 56, 0.04),
-    0 2px 6px rgba(30, 36, 48, 0.05),
-    0 16px 36px -10px rgba(30, 36, 48, 0.11);
+  background-color: var(--hw-surface);
+  border: 1px solid #d5d9e1;
   transition:
-    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hw-panel-interactive:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 1),
-      inset 0 -1px 0 rgba(45, 49, 56, 0.05),
-      0 6px 14px rgba(30, 36, 48, 0.06),
-      0 22px 44px -12px rgba(30, 36, 48, 0.14);
+    transform: translateY(-2px);
+    border-color: #2d3138;
   }
 
   .hw-panel-interactive:active {
-    transform: translateY(0px) scale(0.992);
-    box-shadow:
-      inset 0 2px 5px rgba(30, 36, 48, 0.08),
-      0 2px 6px rgba(30, 36, 48, 0.06);
+    transform: translateY(0px);
   }
 }
 
-/* Recessed slate groove (pill tracks, stat bays, slider slots) */
+/* Flat recessed 2D tray / well */
 .hw-well {
-  background: linear-gradient(180deg, #d7dbe2 0%, #e1e4ea 100%);
-  border: 1px solid rgba(45, 49, 56, 0.06);
-  box-shadow:
-    inset 0 2px 5px rgba(30, 36, 48, 0.13),
-    inset 0 1px 2px rgba(30, 36, 48, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.92);
+  background-color: var(--hw-well);
+  border: 1px solid #cfd4dc;
 }
 
-/* Recessed matte LCD screen */
+/* Flat matte 2D screen bay */
 .hw-screen {
-  background: linear-gradient(180deg, #dde1e7 0%, #e7eaef 55%, #d6dbe2 100%);
-  border: 1px solid rgba(45, 49, 56, 0.10);
-  box-shadow:
-    inset 0 3px 8px rgba(30, 36, 48, 0.14),
-    inset 0 1px 2px rgba(30, 36, 48, 0.09),
-    0 1px 0 rgba(255, 255, 255, 0.95);
+  background-color: #e6e9ef;
+  border: 1px solid #c5cbd4;
 }
 
-/* Sculpted white tactile push-button */
+/* Flat 2D light button */
 .hw-btn {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f3f6 100%);
+  background-color: #ffffff;
   color: var(--hw-graphite);
-  border: 1px solid rgba(45, 49, 56, 0.22);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    0 2px 0 rgba(45, 49, 56, 0.14),
-    0 6px 14px -3px rgba(30, 36, 48, 0.14);
+  border: 1px solid #b8bfc9;
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease;
+    transform 120ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .hw-btn:hover {
-  transform: translateY(-1px);
-  border-color: rgba(45, 49, 56, 0.36);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    0 3px 0 rgba(45, 49, 56, 0.16),
-    0 10px 18px -4px rgba(30, 36, 48, 0.17);
+  background-color: #f3f5f8;
+  border-color: var(--hw-graphite);
 }
 
 .hw-btn:active {
-  transform: translateY(1.5px);
-  box-shadow:
-    inset 0 2px 4px rgba(30, 36, 48, 0.12),
-    0 1px 0 rgba(45, 49, 56, 0.14);
+  transform: scale(0.98);
 }
 
-/* Primary charcoal-graphite hardware button */
+/* Flat 2D dark charcoal button */
 .hw-btn-dark {
-  background: linear-gradient(180deg, #3c414a 0%, #272b32 100%);
+  background-color: var(--hw-graphite);
   color: #f9fafb;
-  border: 1px solid #1e2127;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.20),
-    0 2.5px 0 #16181d,
-    0 8px 18px -4px rgba(30, 36, 48, 0.32);
+  border: 1px solid var(--hw-graphite);
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 180ms ease;
+    transform 120ms ease,
+    background-color 150ms ease;
 }
 
 .hw-btn-dark:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 3.5px 0 #16181d,
-    0 12px 22px -4px rgba(30, 36, 48, 0.36);
+  background-color: #1f2227;
 }
 
 .hw-btn-dark:active {
-  transform: translateY(1.5px);
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.45),
-    0 1px 0 #16181d;
+  transform: scale(0.98);
 }
 
-/* Soft recessed circular button halo */
+/* Flat 2D circular button */
 .hw-circle-btn {
-  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef0f4 70%, #e4e7ec 100%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.95),
-    0 3px 8px rgba(30, 36, 48, 0.10),
-    0 1px 2px rgba(30, 36, 48, 0.08);
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  background-color: #ffffff;
+  border: 1px solid #cfd4dc;
+  transition: transform 120ms ease, border-color 150ms ease;
+}
+
+.hw-circle-btn:hover {
+  border-color: var(--hw-graphite);
 }
 
 .hw-circle-btn:active {
-  transform: scale(0.95);
-  box-shadow: inset 0 2px 5px rgba(30, 36, 48, 0.16);
+  transform: scale(0.96);
 }
 
-/* Compact engraved pill badge */
+/* Flat 2D pill badge */
 .hw-badge {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f3f6 100%);
-  border: 1px solid rgba(45, 49, 56, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 2px rgba(30, 36, 48, 0.06);
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
 }
 
-/* Dark anodized chassis (for SpyCam Pro viewfinder & active Lab viewport) */
+/* Flat 2D dark chassis */
 .hw-chassis-dark {
-  background: linear-gradient(180deg, #2e323a 0%, #202329 100%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
-    0 18px 40px -12px rgba(20, 24, 32, 0.36);
+  background-color: #21242b;
+  border: 1px solid #353942;
 }
 
+/* Flat 2D dark screen */
 .hw-oled {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 46%),
-    linear-gradient(180deg, #121418 0%, #191c22 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 3px 10px rgba(0, 0, 0, 0.65),
-    0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #16181d;
+  border: 1px solid #2d3138;
 }
 
-/* Precision engraved divider groove */
+/* Flat 2D hairline divider */
 .hw-divider {
-  height: 2px;
+  height: 1px;
   border: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(30, 36, 48, 0.10) 0%,
-    rgba(30, 36, 48, 0.10) 50%,
-    rgba(255, 255, 255, 0.92) 50%,
-    rgba(255, 255, 255, 0.92) 100%
-  );
+  background-color: #d5d9e1;
 }
 
 /* Hand-drawn subtle ink wobble filter reference (defined in SketchSvgDefs) */

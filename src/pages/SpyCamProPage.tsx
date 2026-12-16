@@ -1,6 +1,6 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { Camera, Mic, Monitor } from "lucide-react";
 import { SPYCAM_PRO_PROJECT } from "../data/romalabsMergedData";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
@@ -11,37 +11,15 @@ import { playSfx } from "../lib/sfx";
 type CaptureMode = "CAMERA" | "VOICE" | "SCREEN";
 
 export const SpyCamProPage: React.FC = () => {
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [mode, setMode] = useState<CaptureMode>("CAMERA");
   const [recording, setRecording] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion) return;
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setTilt({
-      x: ((e.clientX - rect.left) / rect.width - 0.5) * 10,
-      y: ((e.clientY - rect.top) / rect.height - 0.5) * -10,
-    });
-  };
-
   const demo = (
-    <div
-      ref={cardRef}
-      onPointerMove={handleMove}
-      onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-      className="hw-chassis-dark rounded-[28px] overflow-hidden text-white p-8 sm:p-10"
-    >
+    <div className="hw-chassis-dark rounded-[28px] overflow-hidden text-white p-8 sm:p-10">
       <div className="grid md:grid-cols-12 gap-8 items-center">
-        {/* 3D Tilting SC•PRO Viewfinder Shell */}
-        <motion.div
-          animate={prefersReducedMotion ? undefined : { rotateY: tilt.x, rotateX: tilt.y }}
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
-          style={{ transformPerspective: 900 }}
-          className="md:col-span-7 rounded-2xl hw-chassis-dark p-6 relative"
-        >
+        {/* Flat 2D SC•PRO Viewfinder Shell */}
+        <div className="md:col-span-7 rounded-2xl hw-chassis-dark p-6 relative">
           <div className="flex items-center justify-between font-mono text-xs mb-6">
             <span className="font-bold tracking-wider">
               SC<span className="text-copper">•</span>PRO
@@ -88,7 +66,7 @@ export const SpyCamProPage: React.FC = () => {
               />
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Mode Switcher & Privacy Link */}
         <div className="md:col-span-5 space-y-5">

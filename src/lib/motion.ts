@@ -1,6 +1,4 @@
-import { useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { Variants } from "framer-motion";
-import type React from "react";
 
 /** Precision tactile detent spring (matches pill switches & ADV toggles) */
 export const SPRING_SNAPPY = {
@@ -46,36 +44,11 @@ export const tactileCardHover = {
 };
 
 /**
- * Smooth, spring-damped 3D tilt for sculpted hardware showcase panels.
- * Automatically disabled when prefersReducedMotion is true.
+ * 2D-flat stub preserving the hook signature without 3D perspective tilt.
  */
-export function useTactileTilt(maxDeg = 4, disabled = false) {
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [maxDeg, -maxDeg]), {
-    stiffness: 210,
-    damping: 24,
-  });
-  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-maxDeg, maxDeg]), {
-    stiffness: 210,
-    damping: 24,
-  });
-
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (disabled) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    rawX.set((e.clientX - rect.left) / rect.width - 0.5);
-    rawY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const onPointerLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
-  };
-
+export function useTactileTilt(_maxDeg = 4, _disabled = false) {
   return {
-    style: disabled ? undefined : { rotateX, rotateY, transformPerspective: 1100 },
-    handlers: disabled ? {} : { onPointerMove, onPointerLeave },
+    style: undefined,
+    handlers: {},
   };
 }
