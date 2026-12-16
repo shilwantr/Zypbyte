@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Navbar } from "../components/Navbar";
 import { SEOHead } from "../components/seo/SEOHead";
 import { ALL_SEO_ROUTES, SITE_URL, type SeoRouteConfig } from "../data/seoRoutes";
 import { getProjectBySlug } from "../data/projects";
@@ -36,9 +35,8 @@ export const DeepDivePage: React.FC<DeepDivePageProps> = ({ route }) => {
   };
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} jsonLd={breadcrumbSchema} />
-      <Navbar isLiquidMode={false} />
 
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-inkMuted mb-8">

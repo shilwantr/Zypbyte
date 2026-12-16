@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Gamepad2 } from "lucide-react";
-import { Navbar } from "../components/Navbar";
 import { SEOHead } from "../components/seo/SEOHead";
 import { getSeoRoute } from "../data/seoRoutes";
 import { SketchCharacter } from "../components/comic/SketchCharacter";
 import { SpeechBubble } from "../components/comic/SpeechBubble";
+import { staggerContainer, fadeUpItem } from "../lib/motion";
 import { Game2048 } from "../components/lab/game-2048";
 import { GameRunner } from "../components/lab/game-runner";
 import { GameMemory } from "../components/lab/game-memory";
@@ -52,13 +52,13 @@ export const LabPage: React.FC = () => {
   const [activeId, setActiveId] = useState<LabGameId | null>(null);
   const activeGame = LAB_GAMES.find((g) => g.id === activeId);
   const route = getSeoRoute("/lab")!;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-20">
         <header className="mb-8 sm:mb-12">
           <span className="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 bg-[#FACC15] border-2 border-ink shadow-comic-sm mb-4">
             ZypByte Lab // 002 — Play
@@ -84,7 +84,7 @@ export const LabPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveId(null)}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-zinc-600 text-white hover:bg-white hover:text-ink transition-colors"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-white text-[#18181B] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:bg-[#18181B] hover:text-white transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> All Experiments
                 </button>
@@ -99,19 +99,18 @@ export const LabPage: React.FC = () => {
           ) : (
             <motion.section
               key="grid"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              variants={staggerContainer}
+              initial={prefersReducedMotion ? "visible" : "hidden"}
+              animate="visible"
               exit={{ opacity: 0 }}
               className="grid sm:grid-cols-2 gap-6"
             >
-              {LAB_GAMES.map((g, i) => (
+              {LAB_GAMES.map((g) => (
                 <motion.button
                   key={g.id}
                   type="button"
                   onClick={() => setActiveId(g.id)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06 }}
+                  variants={fadeUpItem}
                   className="comic-card rounded-2xl p-6 text-left flex flex-col justify-between group"
                 >
                   <div>

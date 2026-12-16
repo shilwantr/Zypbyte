@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import { Navbar } from "../components/Navbar";
 import { SEOHead } from "../components/seo/SEOHead";
 import { ALL_SEO_ROUTES, SITE_URL, getSeoRoute } from "../data/seoRoutes";
 import { ZYPBYTE_PROJECTS } from "../data/projects";
@@ -38,14 +37,13 @@ export const ProjectsIndexPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} jsonLd={collectionSchema} />
-      <Navbar isLiquidMode={false} />
       <main className="max-w-5xl mx-auto px-6 pt-28 pb-24">
         <StudioHeader
           eyebrow="ZypByte · Full Directory"
           title="All Studio Projects & Deep Dives"
-          subtitle="Explore our three flagship products and every technical deep-dive page across web shaders, Android vertical gaming, and comic travel discovery."
+          subtitle="Explore our four flagship products—inSTILLL, SwipePlay, SpyCam Pro, and atripscape.—and every technical deep-dive page across web shaders, Android gaming, local-first privacy, and travel discovery."
         />
 
         <div className="space-y-12 mt-12">
@@ -99,34 +97,33 @@ export const ProjectsIndexPage: React.FC = () => {
 export const AboutPage: React.FC = () => {
   const route = getSeoRoute("/about")!;
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <StudioHeader
-          eyebrow="About ZypByte"
+          eyebrow="About ZypByte Pvt. Ltd."
           title="Minimal Engineering Meets 2D Comic Soul"
-          subtitle="ZypByte is an interactive product studio building tactile software across web and Android—where 60 FPS canvas physics meet crisp editorial clarity."
+          subtitle="ZypByte is an interactive product studio building tactile software across web and Android—where crisp engineering meets playful 2D comic clarity."
         />
 
         <section className="py-10 flex flex-col sm:flex-row items-center gap-6">
           <SketchCharacter character="mina" pose="wave" size={140} />
           <SpeechBubble tailSide="left" tag="Our Philosophy" accentColor="#38BDF8" className="flex-1">
-            Software shouldn&apos;t feel like filling out a spreadsheet. Whether it&apos;s calming water ripples, 147 instant mini-games, or terrain-shifting travel cards, every pixel should invite curiosity.
+            Software shouldn&apos;t feel like filling out a spreadsheet. Whether it&apos;s calming mindfulness, 147 instant mini-games, local-first recording, or terrain-shifting travel cards, every pixel should invite curiosity.
           </SpeechBubble>
         </section>
 
         <div className="grid sm:grid-cols-2 gap-6 py-6">
-          <div className="bg-white border border-zinc-200 rounded-2xl p-6">
+          <div className="comic-card rounded-2xl p-6">
             <h2 className="font-display text-xl font-bold text-ink">Sensory Web &amp; Shaders</h2>
             <p className="text-sm text-inkMuted mt-2 leading-relaxed">
               We craft custom HTML5 Canvas and Framer Motion experiences that run at 60 FPS with zero heavy video payloads and strict reduced-motion accessibility.
             </p>
           </div>
-          <div className="bg-white border border-zinc-200 rounded-2xl p-6">
-            <h2 className="font-display text-xl font-bold text-ink">Native Jetpack Compose</h2>
+          <div className="comic-card rounded-2xl p-6">
+            <h2 className="font-display text-xl font-bold text-ink">Native Android &amp; Privacy</h2>
             <p className="text-sm text-inkMuted mt-2 leading-relaxed">
-              On Android, we build custom 2D/2.5D Canvas engines and dynamic comic design systems powering SwipePlay and atripscape.
+              On Android, we build custom Jetpack Compose Canvas engines and local-first utilities powering SwipePlay, SpyCam Pro, and atripscape.
             </p>
           </div>
         </div>
@@ -147,14 +144,13 @@ export const AboutPage: React.FC = () => {
 export const CraftPage: React.FC = () => {
   const route = getSeoRoute("/craft")!;
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <StudioHeader
           eyebrow="Engineering & Motion Craft"
           title="How We Build Tactile Interfaces"
-          subtitle="A closer look at the rendering pipelines, token architectures, and physics systems behind ZypByte products."
+          subtitle="A closer look at the rendering pipelines, token architectures, and privacy-first systems behind ZypByte products."
         />
 
         <section className="py-10 flex flex-col sm:flex-row items-center gap-6">
@@ -165,22 +161,22 @@ export const CraftPage: React.FC = () => {
         </section>
 
         <div className="space-y-6 py-4">
-          <div className="bg-white border border-zinc-200 rounded-2xl p-6">
-            <h2 className="font-display text-xl font-bold text-ink">1. Procedural Water &amp; Ambient Canvases</h2>
+          <div className="comic-card rounded-2xl p-6">
+            <h2 className="font-display text-xl font-bold text-ink">1. Procedural Ambient Canvases</h2>
             <p className="text-sm text-inkMuted mt-2 leading-relaxed">
-              From ZypByte&apos;s scroll-driven glass-drip hero to inSTILLL&apos;s 11 Living Canvas worlds, our web graphics cap DPR cleanly and respect <code>prefers-reduced-motion</code>.
+              In inSTILLL&apos;s 11 Living Canvas worlds and The Lab&apos;s browser games, our web graphics cap DPR cleanly and respect <code>prefers-reduced-motion</code>.
             </p>
           </div>
-          <div className="bg-white border border-zinc-200 rounded-2xl p-6">
+          <div className="comic-card rounded-2xl p-6">
             <h2 className="font-display text-xl font-bold text-ink">2. Zero-Latency Vertical Game Feeds</h2>
             <p className="text-sm text-inkMuted mt-2 leading-relaxed">
               SwipePlay&apos;s 147 mini-games share a unified Jetpack Compose Canvas host that activates physics only for the visible page.
             </p>
           </div>
-          <div className="bg-white border border-zinc-200 rounded-2xl p-6">
-            <h2 className="font-display text-xl font-bold text-ink">3. Dynamic Biome &amp; Comic Token Systems</h2>
+          <div className="comic-card rounded-2xl p-6">
+            <h2 className="font-display text-xl font-bold text-ink">3. Local-First Privacy &amp; Dynamic Tokens</h2>
             <p className="text-sm text-inkMuted mt-2 leading-relaxed">
-              Both SwipePlay and atripscape. swap entire color, border, and shadow palettes cleanly via immutable theme tokens.
+              SpyCam Pro keeps recordings 100% on-device, while SwipePlay and atripscape. swap entire color, border, and shadow palettes cleanly via immutable theme tokens.
             </p>
           </div>
         </div>
@@ -192,11 +188,15 @@ export const CraftPage: React.FC = () => {
 const FAQ_ITEMS = [
   {
     q: "What is ZypByte?",
-    a: "ZypByte is an interactive product studio creating web and Android software including inSTILLL (digital wellness), SwipePlay (147-game vertical arcade feed), and atripscape. (comic-styled adventure discovery).",
+    a: "ZypByte Pvt. Ltd. is an interactive product studio creating web and Android software including inSTILLL (digital wellness), SwipePlay (147-game vertical arcade feed), SpyCam Pro (local-first privacy recorder), and atripscape. (comic-styled adventure discovery).",
   },
   {
     q: "What technologies power ZypByte products?",
-    a: "On the web we use React, TypeScript, HTML5 Canvas, Tailwind CSS, and Framer Motion. On Android we build native apps with Kotlin, Jetpack Compose Canvas, and Firebase.",
+    a: "On the web we use React, TypeScript, HTML5 Canvas, Tailwind CSS, and Framer Motion. On Android we build native apps with Kotlin, Jetpack Compose Canvas, CameraX, and Firebase.",
+  },
+  {
+    q: "How does SpyCam Pro handle my recordings and privacy?",
+    a: "SpyCam Pro is built around 100% local on-device processing and storage for camera, microphone, and screen capture—with zero silent cloud uploads or advertising profiles.",
   },
   {
     q: "How many mini-games are in SwipePlay?",
@@ -225,9 +225,8 @@ export const FaqPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} jsonLd={faqSchema} />
-      <Navbar isLiquidMode={false} />
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <StudioHeader
           eyebrow="ZypByte · FAQ"
@@ -251,14 +250,13 @@ export const FaqPage: React.FC = () => {
 export const ContactPage: React.FC = () => {
   const route = getSeoRoute("/contact")!;
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <StudioHeader
-          eyebrow="Contact ZypByte"
+          eyebrow="Contact ZypByte Pvt. Ltd."
           title="Let’s Build Something Tactile"
-          subtitle="Reach out for product collaborations, interactive web engineering, or inquiries about inSTILLL, SwipePlay, and atripscape."
+          subtitle="Reach out for product collaborations, interactive web engineering, or inquiries about inSTILLL, SwipePlay, SpyCam Pro, and atripscape."
         />
 
         <section className="py-10 flex flex-col sm:flex-row items-center gap-6">

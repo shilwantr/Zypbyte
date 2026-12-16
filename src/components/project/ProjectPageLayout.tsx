@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Navbar } from "../Navbar";
 import { type ProjectMeta, ZYPBYTE_PROJECTS } from "../../data/projects";
 import { SketchCharacter } from "../comic/SketchCharacter";
 import { SpeechBubble } from "../comic/SpeechBubble";
@@ -38,10 +37,9 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -14 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="min-h-screen bg-paper text-ink"
+      className="bg-paper text-ink"
     >
       <SEOHead route={seoRoute} jsonLd={softwareSchema} />
-      <Navbar isLiquidMode={false} />
 
       <main className="max-w-5xl mx-auto px-6 pt-28 pb-24">
         {/* Back Breadcrumb */}
@@ -62,7 +60,7 @@ export const ProjectPageLayout: React.FC<ProjectPageLayoutProps> = ({
             >
               {project.category}
             </span>
-            <span className="font-mono text-xs text-inkMuted">zypbyte.dev{project.path}</span>
+            <span className="font-mono text-xs text-inkMuted">zypbyte.com{project.path}</span>
           </div>
 
           <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-ink">

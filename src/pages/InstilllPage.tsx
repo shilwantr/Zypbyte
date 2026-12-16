@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Wind } from "lucide-react";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
+import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
 
 const LIVING_THEMES = [
   { code: "MS", name: "Midnight Sage", bg: "linear-gradient(135deg, #091210, #134E4A)", text: "#CCFBF1" },
@@ -55,20 +56,19 @@ export const InstilllPage: React.FC = () => {
       </div>
 
       <div className="bg-white p-4 flex flex-wrap items-center justify-center gap-2 border-t-2 border-ink">
-        {LIVING_THEMES.map((theme) => (
-          <button
-            key={theme.code}
-            type="button"
-            onClick={() => setSelected(theme)}
-            className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all border ${
-              selected.code === theme.code
-                ? "bg-ink text-white border-ink"
-                : "bg-paper text-ink border-zinc-300 hover:border-ink"
-            }`}
-          >
-            {theme.code} · {theme.name}
-          </button>
-        ))}
+        <SegmentedPillGroup
+          layoutGroupId="instilll-theme"
+          surface="light"
+          value={selected.code}
+          onChange={(code) => {
+            const found = LIVING_THEMES.find((t) => t.code === code);
+            if (found) setSelected(found);
+          }}
+          options={LIVING_THEMES.map((t) => ({
+            value: t.code,
+            label: `${t.code} · ${t.name}`,
+          }))}
+        />
       </div>
     </div>
   );

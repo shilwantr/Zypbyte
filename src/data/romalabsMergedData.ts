@@ -19,7 +19,7 @@ export const SPYCAM_PRO_PROJECT: ProjectMeta = {
   stats: [
     { label: "Processing", value: "100% Local" },
     { label: "Capture Modes", value: "Cam · Mic · Screen" },
-    { label: "Product ID", value: "PRODUCT 001" },
+    { label: "Product ID", value: "PRODUCT 03" },
     { label: "Status", value: "Available Now" },
   ],
   techStack: ["Android Native", "Local Storage", "CameraX", "Audio Capture", "Screen Recording"],
@@ -86,28 +86,28 @@ export const ECOSYSTEM_NODES = [
 
 export const UPCOMING_PRODUCTS = [
   {
-    number: "02",
+    number: "01",
     name: "Camera",
     category: "INTELLIGENT IMAGING",
     description: "Next-generation camera utilities and intelligent imaging tools.",
     status: "IN DEVELOPMENT",
   },
   {
-    number: "03",
+    number: "02",
     name: "Language",
     category: "COMMUNICATION",
     description: "AI-assisted language learning and communication.",
     status: "EXPLORING",
   },
   {
-    number: "04",
+    number: "03",
     name: "Mind",
     category: "WELLBEING",
     description: "Mental wellness and personal wellbeing tools.",
     status: "IN DEVELOPMENT",
   },
   {
-    number: "05",
+    number: "04",
     name: "More",
     category: "THE UNKNOWN",
     description: "Experimental products being explored inside ZypByte.",

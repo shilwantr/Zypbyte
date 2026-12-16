@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Camera, Mic, Monitor, LockKeyhole, ShieldCheck } from "lucide-react";
 import { SPYCAM_PRO_PROJECT } from "../data/romalabsMergedData";
 import { ProjectPageLayout } from "../components/project/ProjectPageLayout";
+import { SegmentedPillGroup } from "../components/ui/SegmentedPillGroup";
 
 type CaptureMode = "CAMERA" | "VOICE" | "SCREEN";
 
@@ -93,22 +94,17 @@ export const SpyCamProPage: React.FC = () => {
           <div className="font-mono text-xs uppercase tracking-widest text-zinc-400">
             Select Capture Module
           </div>
-          <div className="flex flex-wrap gap-2">
-            {(["CAMERA", "VOICE", "SCREEN"] as CaptureMode[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMode(m)}
-                className={`px-3.5 py-1.5 rounded-full font-mono text-xs border transition-colors ${
-                  mode === m
-                    ? "bg-white text-ink border-white font-bold"
-                    : "bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-zinc-400"
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
+          <SegmentedPillGroup<CaptureMode>
+            layoutGroupId="spycam-mode"
+            surface="dark"
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "CAMERA", label: "CAMERA" },
+              { value: "VOICE", label: "VOICE" },
+              { value: "SCREEN", label: "SCREEN" },
+            ]}
+          />
 
           <p className="text-sm text-zinc-400 leading-relaxed">
             Built with intention: every permission is opt-in and explained in plain language.

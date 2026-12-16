@@ -45,10 +45,10 @@ const STUDIO_CONCEPTS = [
 
 export const ComicStorySection: React.FC = () => {
   return (
-    <div className="relative bg-paper bg-halftone border-t-2 border-ink">
+    <div className="relative bg-paper bg-halftone">
       {/* Section 1: Sketch Crew Dialogue Walkthrough */}
-      <section className="max-w-5xl mx-auto px-6 py-24 sm:py-32">
-        <div className="text-center max-w-2xl mx-auto mb-20">
+      <section className="max-w-5xl mx-auto px-6 py-20 sm:py-28">
+        <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] px-3 py-1 bg-white border-2 border-ink shadow-comic-sm mb-4">
             Welcome to the 2D Sketchbook
           </span>
@@ -56,7 +56,7 @@ export const ComicStorySection: React.FC = () => {
             How ZypByte Thinks About Software
           </h2>
           <p className="mt-4 text-inkMuted text-base sm:text-lg">
-            The water has cleared off the glass. Here is what powers every app in our repo—explained by Pip &amp; Mina.
+            Here is what powers every app in our studio—explained by Pip &amp; Mina.
           </p>
         </div>
 
@@ -155,56 +155,6 @@ export const ComicStorySection: React.FC = () => {
           ))}
         </div>
       </section>
-
-      {/* Minimal Comic Footer */}
-      <footer className="border-t-2 border-ink bg-white py-10 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
-          <div className="flex items-center gap-2.5 font-display font-bold text-ink text-base">
-            <img
-              src="/logo-64.png"
-              alt="ZypByte Pvt. Ltd. logo"
-              width={28}
-              height={28}
-              className="w-7 h-7 rounded-lg border border-ink object-cover"
-            />
-            <span>
-              ZypByte Pvt. Ltd.{" "}
-              <span className="font-normal text-inkMuted">· Interactive Product Studio</span>
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs">
-            <Link to="/projects" className="hover:text-ink transition-colors">
-              /projects
-            </Link>
-            <Link to="/lab" className="hover:text-ink transition-colors">
-              /lab
-            </Link>
-            <Link to="/about" className="hover:text-ink transition-colors">
-              /about
-            </Link>
-            <Link to="/craft" className="hover:text-ink transition-colors">
-              /craft
-            </Link>
-            <Link to="/faq" className="hover:text-ink transition-colors">
-              /faq
-            </Link>
-            <Link to="/contact" className="hover:text-ink transition-colors">
-              /contact
-            </Link>
-            <Link to="/privacy-policy" className="hover:text-ink transition-colors">
-              /privacy-policy
-            </Link>
-            <Link to="/terms" className="hover:text-ink transition-colors">
-              /terms
-            </Link>
-            {ZYPBYTE_PROJECTS.map((p) => (
-              <Link key={p.slug} to={p.path} className="hover:text-ink transition-colors">
-                /{p.slug}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

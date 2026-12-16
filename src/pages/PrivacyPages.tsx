@@ -1,18 +1,43 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
-import { Navbar } from "../components/Navbar";
 import { SEOHead } from "../components/seo/SEOHead";
 import { getSeoRoute } from "../data/seoRoutes";
 import { appPrivacyPolicies, findPrivacyPolicy } from "../data/privacyPolicies";
+
+const STUDIO_POLICY_SUMMARIES = [
+  {
+    name: "ZypByte Website (zypbyte.com)",
+    badge: "STUDIO · WEB",
+    summary:
+      "Static-first web portfolio and browser Lab games with zero ad trackers, zero third-party ad cookies, and local-only interaction.",
+  },
+  {
+    name: "inSTILLL",
+    badge: "PRODUCT 01 · WELLNESS",
+    summary:
+      "Mindful presence, Living Canvas shaders, and breathwork designed for calm daily check-ins and user-controlled reflection.",
+  },
+  {
+    name: "SwipePlay",
+    badge: "PRODUCT 02 · ARCADE",
+    summary:
+      "147 offline-ready Jetpack Compose Canvas mini-games focused on instant local play without invasive ad-profiling SDKs.",
+  },
+  {
+    name: "atripscape.",
+    badge: "PRODUCT 04 · TRAVEL",
+    summary:
+      "Curated expedition discovery and wishlist preferences with transparent user-initiated booking inquiries.",
+  },
+];
 
 export const PrivacyIndexPage: React.FC = () => {
   const route = getSeoRoute("/privacy-policy")!;
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
 
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <Link
@@ -25,7 +50,7 @@ export const PrivacyIndexPage: React.FC = () => {
 
         <header className="pb-10 border-b border-zinc-200">
           <span className="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 bg-white border-2 border-ink shadow-comic-sm mb-4">
-            ZypByte · Legal &amp; Transparency
+            ZypByte Pvt. Ltd. · Legal &amp; Transparency
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
             App Privacy Policies
@@ -46,18 +71,30 @@ export const PrivacyIndexPage: React.FC = () => {
                 <div className="flex items-center gap-2 font-mono text-xs text-inkMuted mb-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span>
-                    PRODUCT {policy.productNumber} · {policy.category}
+                    PRODUCT 03 · {policy.category}
                   </span>
                 </div>
                 <h2 className="font-display text-2xl font-bold text-ink">{policy.appName}</h2>
                 <p className="text-sm text-inkMuted mt-1 max-w-xl">{policy.tagline}</p>
               </div>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-4 py-2 rounded-full bg-ink text-white shrink-0">
-                Read Policy
+                Read Full Policy
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </Link>
           ))}
+
+          <div className="grid sm:grid-cols-2 gap-4 pt-2">
+            {STUDIO_POLICY_SUMMARIES.map((item) => (
+              <div key={item.name} className="bg-white border-2 border-ink rounded-2xl p-5 shadow-comic-sm">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-inkMuted mb-1.5">
+                  {item.badge}
+                </div>
+                <h3 className="font-display text-lg font-bold text-ink">{item.name}</h3>
+                <p className="text-sm text-inkMuted mt-1.5 leading-relaxed">{item.summary}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </main>
     </div>
@@ -69,9 +106,8 @@ export const SpyCamPrivacyPage: React.FC = () => {
   const policy = findPrivacyPolicy("spycam-pro")!;
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
 
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-inkMuted mb-8">
@@ -160,9 +196,8 @@ export const TermsPage: React.FC = () => {
   const route = getSeoRoute("/terms")!;
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <SEOHead route={route} />
-      <Navbar isLiquidMode={false} />
 
       <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
         <Link

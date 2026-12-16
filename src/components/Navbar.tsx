@@ -2,95 +2,77 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { ZYPBYTE_PROJECTS } from "../data/projects";
+import { SPRING_SNAPPY } from "../lib/motion";
 
-interface NavbarProps {
-  /** True while the user is still inside the full-bleed liquid hero/scroll showcase */
-  isLiquidMode?: boolean;
-}
+const NAV_LINKS = [
+  { label: "inSTILLL", path: "/projects/instilll" },
+  { label: "SwipePlay", path: "/projects/swipeplay" },
+  { label: "SpyCam Pro", path: "/projects/spycam-pro" },
+  { label: "atripscape.", path: "/projects/atripscape" },
+  { label: "Lab", path: "/lab" },
+];
 
-export const Navbar: React.FC<NavbarProps> = ({ isLiquidMode = false }) => {
+export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
 
   return (
     <motion.header
-      initial={{ y: -24, opacity: 0 }}
+      initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-4 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none"
     >
       <nav
         aria-label="Primary Navigation"
-        className={`pointer-events-auto flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-2 rounded-full max-w-full overflow-x-auto transition-all duration-300 ${
-          isLiquidMode
-            ? "bg-white/15 backdrop-blur-md border border-white/30 text-white shadow-lg"
-            : "bg-white border-2 border-ink text-ink shadow-comic-sm"
-        }`}
+        className="pointer-events-auto flex items-center gap-1.5 sm:gap-3 px-3 sm:px-5 py-2 rounded-full bg-white/95 backdrop-blur-md border-2 border-[#18181B] text-[#18181B] shadow-[4px_4px_0px_#18181B] max-w-full overflow-x-auto"
       >
         <Link
           to="/"
-          className="font-display font-bold tracking-tight text-base sm:text-lg flex items-center gap-2 shrink-0"
+          className="font-display font-bold tracking-tight text-sm sm:text-base flex items-center gap-2 shrink-0 pr-1"
         >
           <img
             src="/logo-64.png"
             alt="ZypByte Pvt. Ltd. logo"
-            width={28}
-            height={28}
-            className={`w-7 h-7 rounded-full object-cover ${
-              isLiquidMode ? "border border-white/50" : "border border-ink"
-            }`}
+            width={26}
+            height={26}
+            className="w-6 h-6 rounded-md border border-[#18181B] object-cover"
           />
-          ZypByte
+          <span>ZypByte</span>
         </Link>
 
-        <div className="h-4 w-px bg-current opacity-20 hidden sm:block" />
+        <div className="h-4 w-px bg-zinc-300 shrink-0 hidden sm:block" />
 
-        <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
-          {ZYPBYTE_PROJECTS.map((project) => {
-            const active = pathname === project.path;
+        <div className="flex items-center gap-1 text-xs sm:text-sm font-medium shrink-0">
+          {NAV_LINKS.map((item) => {
+            const active = pathname === item.path || pathname.startsWith(`${item.path}/`);
             return (
               <Link
-                key={project.slug}
-                to={project.path}
-                className={`px-3 py-1 rounded-full transition-colors ${
+                key={item.path}
+                to={item.path}
+                className={`relative px-3 py-1 rounded-full transition-colors whitespace-nowrap ${
                   active
-                    ? isLiquidMode
-                      ? "bg-white text-ink font-semibold"
-                      : "bg-ink text-white font-semibold"
-                    : isLiquidMode
-                    ? "hover:bg-white/15 text-white/90"
-                    : "hover:bg-zinc-100 text-inkMuted hover:text-ink"
+                    ? "text-white font-semibold"
+                    : "text-zinc-700 hover:text-[#18181B] hover:bg-zinc-100"
                 }`}
               >
-                {project.name}
+                {active && (
+                  <motion.span
+                    layoutId="zypbyte-nav-pill"
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-full bg-[#18181B] -z-10"
+                  />
+                )}
+                {item.label}
               </Link>
             );
           })}
-          <Link
-            to="/lab"
-            className={`px-3 py-1 rounded-full transition-colors ${
-              pathname === "/lab"
-                ? isLiquidMode
-                  ? "bg-white text-ink font-semibold"
-                  : "bg-ink text-white font-semibold"
-                : isLiquidMode
-                ? "hover:bg-white/15 text-white/90"
-                : "hover:bg-zinc-100 text-inkMuted hover:text-ink"
-            }`}
-          >
-            Lab
-          </Link>
         </div>
 
         <Link
-          to="/projects/atripscape"
-          className={`hidden md:inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full transition-transform active:scale-95 ${
-            isLiquidMode
-              ? "bg-white text-ink hover:bg-sky-50"
-              : "bg-[#FACC15] text-ink border border-ink hover:-translate-y-0.5"
-          }`}
+          to="/projects"
+          className="hidden md:inline-flex items-center gap-1 text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#FACC15] text-[#18181B] border-2 border-[#18181B] hover:-translate-y-0.5 active:translate-y-0 transition-transform shrink-0"
         >
-          Explore
+          All Projects
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </nav>

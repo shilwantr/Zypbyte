@@ -9,6 +9,7 @@ import {
   UPCOMING_PRODUCTS,
   LAB_EXPERIMENTS,
 } from "../../data/romalabsMergedData";
+import { VIEWPORT_SAFE } from "../../lib/motion";
 
 export const StudioManifestoAndEcosystem: React.FC = () => {
   const [activeNode, setActiveNode] = useState<number | null>(null);
@@ -25,18 +26,14 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
           {STUDIO_PREMISE_LINES.map((line, i) => (
             <motion.div
               key={line}
-              initial={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0.12, filter: "blur(8px)", y: 28 }
-              }
-              whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
               className={`font-display text-4xl sm:text-6xl font-bold tracking-tight leading-none ${
                 i === 1 || i === 3
                   ? "text-transparent [-webkit-text-stroke:2px_#18181B]"
-                  : "text-ink"
+                  : "text-[#18181B]"
               }`}
             >
               {line}
@@ -61,7 +58,7 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
               key={item.number}
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={VIEWPORT_SAFE}
               transition={{ delay: idx * 0.08, duration: 0.45 }}
               className="comic-card rounded-2xl p-6 flex flex-col justify-between"
             >
