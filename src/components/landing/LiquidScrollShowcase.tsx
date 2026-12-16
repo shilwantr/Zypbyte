@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Droplets } from "lucide-react";
+import { ArrowRight, ChevronDown, Droplets, Volume2, VolumeX } from "lucide-react";
 import { WaterLiquidCanvas } from "./WaterLiquidCanvas";
 import { ZYPBYTE_PROJECTS } from "../../data/projects";
+import { waterSoundEngine } from "../../utils/waterSoundEngine";
 
 interface LiquidScrollShowcaseProps {
   onLiquidModeChange: (isLiquid: boolean) => void;
@@ -14,8 +15,20 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
-  const [activeStage, setActiveStage] = useState<number>(0); // 0 = Hero, 1 = inSTILLL, 2 = SwipePlay, 3 = atripscape, 4 = Dripped
+  const velocityRef = useRef<number>(0);
+  const lastSampleRef = useRef<{ val: number; time: number }>({ val: 0, time: 0 });
   const prefersReducedMotion = useReducedMotion();
+
+  const [activeStage, setActiveStage] = useState<number>(0);
+  const [soundOn, setSoundOn] = useState<boolean>(() => waterSoundEngine.isEnabled());
+
+  const toggleSound = () => {
+    const next = waterSoundEngine.toggle();
+    setSoundOn(next);
+    if (next) {
+      waterSoundEngine.playRippleDrop(true);
+    }
+  };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -23,33 +36,45 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
   });
 
   useEffect(() => {
+    lastSampleRef.current.time = performance.now();
     return scrollYProgress.on("change", (latest) => {
+      const now = performance.now();
+      const dt = Math.max(16, now - lastSampleRef.current.time);
+      const dv = latest - lastSampleRef.current.val;
+      velocityRef.current = dv / dt;
+      lastSampleRef.current = { val: latest, time: now };
+
       progressRef.current = latest;
 
+      // Sync text swap right as each rising liquid passes ~55% screen height
       let nextStage = 0;
-      if (latest < 0.21) nextStage = 0;
-      else if (latest < 0.47) nextStage = 1;
-      else if (latest < 0.72) nextStage = 2;
-      else if (latest < 0.90) nextStage = 3;
+      if (latest < 0.30) nextStage = 0;
+      else if (latest < 0.56) nextStage = 1;
+      else if (latest < 0.78) nextStage = 2;
+      else if (latest < 0.91) nextStage = 3;
       else nextStage = 4;
 
-      setActiveStage((prev) => (prev !== nextStage ? nextStage : prev));
+      setActiveStage((prev) => {
+        if (prev !== nextStage) {
+          waterSoundEngine.playStageSurge(nextStage);
+          return nextStage;
+        }
+        return prev;
+      });
       onLiquidModeChange(latest < 0.91);
     });
   }, [scrollYProgress, onLiquidModeChange]);
 
-  const activeProject =
-    activeStage >= 1 && activeStage <= 3 ? ZYPBYTE_PROJECTS[activeStage - 1] : null;
+  const activeProject = activeStage >= 1 && activeStage <= 3 ? ZYPBYTE_PROJECTS[activeStage - 1] : null;
 
   return (
     <section
       ref={containerRef}
       aria-label="ZypByte Interactive Liquid Showcase"
-      className="relative h-[480vh] bg-paper bg-halftone"
+      className="relative h-[520vh] bg-paper bg-halftone"
     >
-      {/* Sticky full-viewport stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
-        {/* Underlying 2D Comic Reveal Preview (becomes visible as water drips off at stage 4) */}
+        {/* Underlying 2D Comic Reveal Preview (exposed as the emerald water drips off the glass) */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
           <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] px-3 py-1 bg-[#FACC15] border-2 border-ink shadow-comic-sm mb-4">
             Glass Cleared · 2D Studio Mode
@@ -62,10 +87,26 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
           </p>
         </div>
 
-        {/* 60 FPS Water Ripple + Scroll Fill + Glass Drip Canvas */}
-        <WaterLiquidCanvas progressRef={progressRef} />
+        {/* Realistic WebGL Caustics + Rising Height Spring Liquid + Glass Drip */}
+        <WaterLiquidCanvas progressRef={progressRef} velocityRef={velocityRef} />
 
-        {/* Foreground Content Layer (fades cleanly as glass clears) */}
+        {/* Sound SFX Toggle Pill */}
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-pressed={soundOn}
+          aria-label={soundOn ? "Mute fluid sound effects" : "Enable fluid sound effects"}
+          className={`fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono font-semibold transition-all ${
+            activeStage < 4
+              ? "bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md"
+              : "bg-white text-ink border-2 border-ink shadow-comic-sm hover:-translate-y-0.5"
+          }`}
+        >
+          {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+          <span>{soundOn ? "SFX On" : "SFX Off"}</span>
+        </button>
+
+        {/* Foreground Interactive Content */}
         <div className="relative z-10 w-full max-w-5xl mx-auto px-6">
           <AnimatePresence mode="wait">
             {activeStage === 0 && (
@@ -74,19 +115,19 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -28 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="text-center text-white"
               >
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-xs font-mono uppercase tracking-widest mb-6">
                   <Droplets className="w-3.5 h-3.5 text-sky-200" />
-                  Move cursor to ripple · Scroll to dive in
+                  Move or click to ripple · Scroll to rise next liquid
                 </div>
 
-                <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[0.95]">
+                <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[0.95] drop-shadow-sm">
                   ZypByte
                 </h1>
 
-                <p className="mt-6 text-lg sm:text-xl text-sky-50/90 max-w-2xl mx-auto font-normal leading-relaxed">
+                <p className="mt-6 text-lg sm:text-xl text-sky-50/95 max-w-2xl mx-auto font-normal leading-relaxed">
                   Fluid interactive software crafted with tactile physics, minimal precision, and a playful 2D comic soul.
                 </p>
 
@@ -109,7 +150,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
                       ? undefined
                       : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }
                   }
-                  className="mt-14 inline-flex flex-col items-center text-xs font-mono uppercase tracking-widest text-white/75"
+                  className="mt-14 inline-flex flex-col items-center text-xs font-mono uppercase tracking-widest text-white/80"
                 >
                   <span>Scroll to fill next project</span>
                   <ChevronDown className="w-5 h-5 mt-1" />
@@ -123,7 +164,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
                 initial={{ opacity: 0, y: 36, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -32, scale: 0.97 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="grid md:grid-cols-12 gap-8 items-center text-white"
               >
                 <div className="md:col-span-7 space-y-5">
@@ -139,7 +180,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
 
                   <p className="text-xl text-white/95 font-medium">{activeProject.tagline}</p>
 
-                  <p className="text-base text-white/80 leading-relaxed max-w-xl">
+                  <p className="text-base text-white/85 leading-relaxed max-w-xl">
                     {activeProject.summary}
                   </p>
 
@@ -153,14 +194,13 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
                     </Link>
 
                     {activeStage === 3 && (
-                      <span className="text-xs font-mono uppercase tracking-wider text-white/85">
+                      <span className="text-xs font-mono uppercase tracking-wider text-white/90">
                         Keep scrolling to drip off the glass ↓
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Minimal Frosted Metric Panel on Liquid */}
                 <div className="md:col-span-5 grid grid-cols-2 gap-3">
                   {activeProject.stats.map((stat) => (
                     <div
@@ -181,7 +221,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Minimal Vertical Stage Rail (Right Edge) */}
+        {/* Minimal Stage Indicator Rail */}
         {activeStage < 4 && (
           <div className="hidden sm:flex flex-col gap-2.5 fixed right-6 top-1/2 -translate-y-1/2 z-30">
             {["ZypByte", "inSTILLL", "SwipePlay", "atripscape."].map((label, idx) => (
