@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf9f6;
+    color: #18181b;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Subtle Ben-Day halftone pattern for 2D comic accents without cluttering minimal pages */
+.bg-halftone {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.1) 1.15px, transparent 1.15px);
+  background-size: 14px 14px;
+}
+
+.bg-halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+/* Crisp comic frame used sparingly inside minimal layouts */
+.comic-card {
+  background-color: #ffffff;
+  border: 2px solid #18181b;
+  box-shadow: 4px 4px 0px #18181b;
+  transition: box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comic-card {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .comic-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #18181b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-card:hover {
+    box-shadow: 6px 6px 0px #18181b;
+  }
+}
+
+/* Hand-drawn subtle ink wobble filter reference (defined in SketchSvgDefs) */
+.ink-wobble {
+  filter: url(#zypbyte-sketch-wobble);
+}
