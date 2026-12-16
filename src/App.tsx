@@ -6,6 +6,7 @@ import { InstilllPage } from "./pages/InstilllPage";
 import { SwipePlayPage } from "./pages/SwipePlayPage";
 import { AtripscapePage } from "./pages/AtripscapePage";
 import { CustomCursor } from "./components/CustomCursor";
+import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { SketchSvgDefs } from "./components/comic/SketchCharacter";
 
 const ScrollToTop: React.FC = () => {
@@ -36,6 +37,7 @@ export default function App() {
       <ScrollToTop />
       {/* Global SVG filter defs for subtle hand-drawn ink edges */}
       <SketchSvgDefs />
+      <ScrollProgressBar />
       <CustomCursor />
       <AnimatedRoutes />
     </BrowserRouter>
