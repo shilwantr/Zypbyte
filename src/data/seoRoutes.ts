@@ -25,16 +25,26 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   // --- Core Studio Pages (6) ---
   {
     path: "/",
-    title: "ZypByte — Interactive Product Studio | Web Shaders, Android & 2D Comic UI",
+    title: "ZypByte Pvt. Ltd. — Web, Android & AI Product Studio",
     description:
-      "ZypByte builds tactile digital products: inSTILLL digital wellness, SwipePlay's 147-game vertical arcade feed, and atripscape. comic-styled adventure discovery.",
-    keywords: ["ZypByte", "interactive product studio", "inSTILLL", "SwipePlay", "atripscape"],
+      "ZypByte Pvt. Ltd. builds interactive web shaders, Android apps, privacy utilities, and playful 2D comic products: inSTILLL, SwipePlay, SpyCam Pro, and atripscape.",
+    keywords: [
+      "ZypByte Pvt. Ltd.",
+      "ZypByte",
+      "interactive product studio",
+      "web shaders",
+      "Android apps",
+      "inSTILLL",
+      "SwipePlay",
+      "SpyCam Pro",
+      "atripscape",
+    ],
     priority: 1.0,
     changefreq: "weekly",
   },
   {
     path: "/projects",
-    title: "Projects | ZypByte Studio Portfolio",
+    title: "Projects | ZypByte Pvt. Ltd. — Apps & Games",
     description:
       "Explore ZypByte's flagship apps and deep-dive engineering pages across digital wellness, vertical arcade gaming, and dynamic travel discovery.",
     keywords: ["ZypByte projects", "inSTILLL app", "SwipePlay Android", "atripscape travel"],
@@ -43,7 +53,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/about",
-    title: "About ZypByte — Minimal Engineering Meets 2D Comic Soul",
+    title: "About ZypByte Pvt. Ltd. — Software & Design Studio",
     description:
       "Learn how ZypByte combines 60 FPS canvas physics, clean minimal UI architecture, and playful 2D comic storytelling across web and Android.",
     keywords: ["About ZypByte", "creative software studio", "2D comic UI", "minimal web design"],
@@ -52,7 +62,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/craft",
-    title: "Engineering & Motion Craft | ZypByte",
+    title: "Web Shaders & Android Craft | ZypByte Pvt. Ltd.",
     description:
       "Inside ZypByte's technical craft: HTML5 Canvas water ripples, 60 FPS ambient shaders, Jetpack Compose Canvas mini-games, and dynamic terrain theming.",
     keywords: ["HTML5 Canvas shaders", "Jetpack Compose Canvas", "Framer Motion scroll", "ZypByte craft"],
@@ -61,7 +71,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/faq",
-    title: "FAQ — ZypByte Studio, Products & Collaborations",
+    title: "FAQ | ZypByte Pvt. Ltd. — Apps, Stack & Studio",
     description:
       "Answers to common questions about ZypByte, our apps (inSTILLL, SwipePlay, atripscape.), technical stack, and working with our team.",
     keywords: ["ZypByte FAQ", "inSTILLL questions", "SwipePlay games", "atripscape trips"],
@@ -70,7 +80,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/contact",
-    title: "Contact ZypByte — Start a Product or Collaboration",
+    title: "Contact ZypByte Pvt. Ltd. — Build With Us",
     description:
       "Get in touch with ZypByte for interactive web experiences, mobile product engineering, or partnerships around inSTILLL, SwipePlay, and atripscape.",
     keywords: ["Contact ZypByte", "hire interactive studio", "ZypByte partnerships"],
@@ -81,7 +91,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   // --- Flagship Project Pages (3) ---
   {
     path: "/projects/instilll",
-    title: "inSTILLL by ZypByte — Mindful Presence, 60 FPS Living Canvas & Telehealth",
+    title: "inSTILLL — Digital Wellness & Shaders | ZypByte",
     description:
       "Discover inSTILLL: 11 real-time 60 FPS Living Canvas themes, bio-responsive breathwork, StandBy circadian desk clocks, DoomBreaker, and clinical telehealth.",
     keywords: ["inSTILLL", "digital wellness app", "Living Canvas shaders", "box breathing", "EMDR"],
@@ -90,7 +100,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/swipeplay",
-    title: "SwipePlay by ZypByte — 147 Instant 2D/2.5D Arcade Games in a Vertical Feed",
+    title: "SwipePlay — 147 Instant Arcade Games | ZypByte",
     description:
       "SwipePlay delivers 147 handcrafted Jetpack Compose Canvas mini-games with zero loading screens and 3 switchable comic themes: Manga Paper, Noir Ink, and Neo-Brutalist.",
     keywords: ["SwipePlay", "Gameify", "147 mini games Android", "Jetpack Compose games", "vertical game feed"],
@@ -99,7 +109,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/atripscape",
-    title: "atripscape. by ZypByte — Comic-Styled Adventure Discovery & Terrain Palettes",
+    title: "atripscape. — Comic Adventure Travel | ZypByte",
     description:
       "Explore atripscape.: 10 expert-led global expeditions, 5 dynamic terrain palettes (Hiking, Water, Desert, Snow, Forest), traveler stories, and Roll-the-Dice discovery.",
     keywords: ["atripscape", "adventure travel app", "comic travel UI", "curated expeditions"],
@@ -110,7 +120,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   // --- inSTILLL Deep-Dive Pages (5) ---
   {
     path: "/projects/instilll/living-canvas-themes",
-    title: "11 Living Canvas 60 FPS Themes — inSTILLL | ZypByte",
+    title: "11 Living Canvas 60 FPS Themes | inSTILLL · ZypByte",
     description:
       "Explore all 11 real-time HTML5 Canvas ambient backgrounds inside inSTILLL, including Midnight Sage, Zen Sand Ripples, Ocean Abyss, Cosmic Dusk, and Time Dynamic.",
     keywords: ["Living Canvas", "inSTILLL themes", "60 FPS ambient canvas", "Midnight Sage"],
@@ -140,7 +150,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/instilll/breathwork-and-emdr",
-    title: "Bio-Responsive Breathwork & EMDR Visuals — inSTILLL | ZypByte",
+    title: "Breathwork & EMDR Visuals | inSTILLL · ZypByte",
     description:
       "How inSTILLL pairs rhythmic Box Breathing orbs, tactile spring animations, and bilateral EMDR visual cues for daily nervous-system regulation.",
     keywords: ["box breathing web app", "EMDR visual guide", "inSTILLL breathwork"],
@@ -165,7 +175,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/instilll/standby-desk-clock",
-    title: "Circadian StandBy Desk Clock — inSTILLL | ZypByte",
+    title: "Circadian StandBy Desk Clock | inSTILLL · ZypByte",
     description:
       "A landscape 2.14:1 MagSafe-inspired circadian desk clock inside inSTILLL with subtle perspective motion and ambient timekeeping.",
     keywords: ["StandBy desk clock", "circadian clock", "inSTILLL landscape clock"],
@@ -186,7 +196,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/instilll/doombreaker",
-    title: "DoomBreaker Digital Wellbeing Guard — inSTILLL | ZypByte",
+    title: "DoomBreaker Wellbeing Guard | inSTILLL · ZypByte",
     description:
       "Break endless scrolling loops with inSTILLL's DoomBreaker: mindful friction, mood check-ins, and calm micro-resets.",
     keywords: ["DoomBreaker", "digital wellbeing", "stop doomscrolling", "inSTILLL"],
@@ -207,7 +217,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/instilll/telehealth-and-journal",
-    title: "Reflection Journal & Clinical Telehealth — inSTILLL | ZypByte",
+    title: "Reflection Journal & Telehealth | inSTILLL · ZypByte",
     description:
       "Inside inSTILLL's page-flip reflection journal, daily mood metrics, and streamlined therapist onboarding for clinical telehealth.",
     keywords: ["inSTILLL journal", "clinical telehealth", "mindfulness journal app"],
@@ -230,7 +240,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   // --- SwipePlay Deep-Dive Pages (5) ---
   {
     path: "/projects/swipeplay/147-mini-games",
-    title: "147 Instant Mini-Games Catalog — SwipePlay | ZypByte",
+    title: "147 Instant Mini-Games | SwipePlay · ZypByte",
     description:
       "Browse how SwipePlay packs 147 handcrafted 2D and 2.5D Jetpack Compose Canvas mini-games into one instant vertical swipe feed.",
     keywords: ["147 mini games", "SwipePlay catalog", "Android arcade feed", "Gameify"],
@@ -256,7 +266,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/swipeplay/comic-themes",
-    title: "Manga Paper, Noir Ink & Neo-Brutalist Themes — SwipePlay | ZypByte",
+    title: "Manga, Noir & Neo-Brutalist UI | SwipePlay · ZypByte",
     description:
       "How SwipePlay's switchable ComicThemePreset engine transforms all 147 games between Manga Paper, Noir Ink, and Neo-Brutalist panels.",
     keywords: ["ComicThemePreset", "Manga Paper UI", "Noir Ink theme", "SwipePlay"],
@@ -282,7 +292,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/swipeplay/arcade-and-action",
-    title: "Arcade & 2.5D Action Games — SwipePlay | ZypByte",
+    title: "Arcade & 2.5D Action Games | SwipePlay · ZypByte",
     description:
       "Explore SwipePlay's physics-driven action hits including Sky Bridge, Sphere Sprint, Moto Stunt, Flappy Ink, and Vector Asteroids.",
     keywords: ["Sky Bridge game", "Sphere Sprint", "Moto Stunt", "SwipePlay arcade"],
@@ -303,7 +313,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/swipeplay/puzzle-and-board",
-    title: "Minimal Mono Puzzle & Local 2P Board Games — SwipePlay | ZypByte",
+    title: "Mono Puzzle & 2P Board Games | SwipePlay · ZypByte",
     description:
       "Play Chain Reaction, Mono Carrom, Mono Bowl, Mono Pop, and Cyber 2048 inside SwipePlay with solo AI and pass-and-play modes.",
     keywords: ["Mono Carrom", "Chain Reaction Android", "Cyber 2048", "SwipePlay puzzle"],
@@ -324,7 +334,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/swipeplay/compose-canvas-engine",
-    title: "Jetpack Compose Canvas Game Engine — SwipePlay | ZypByte",
+    title: "Compose Canvas Game Engine | SwipePlay · ZypByte",
     description:
       "Technical deep dive into SwipePlay's native Kotlin Jetpack Compose Canvas rendering loop and vertical pager game host.",
     keywords: ["Jetpack Compose Canvas game", "Kotlin 2D game engine", "SwipePlay architecture"],
@@ -347,7 +357,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   // --- atripscape. Deep-Dive Pages (5) ---
   {
     path: "/projects/atripscape/terrain-palettes",
-    title: "5 Dynamic Terrain Palettes — atripscape. | ZypByte",
+    title: "5 Dynamic Terrain Palettes | atripscape. · ZypByte",
     description:
       "See how atripscape. re-themes its neo-brutalist comic interface across Hiking, Water, Desert, Snow, and Forest biomes.",
     keywords: ["atripscape terrain palettes", "dynamic travel UI", "neo-brutalist comic app"],
@@ -368,7 +378,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/atripscape/expeditions",
-    title: "10 Curated Expert-Led Expeditions — atripscape. | ZypByte",
+    title: "10 Curated Global Expeditions | atripscape. · ZypByte",
     description:
       "Browse all 10 curated global itineraries in atripscape., from Italy's Dolomites and Greece's Milos to Morocco's Erg Chebbi, Norway's Lofoten, and Japan's Yakushima.",
     keywords: ["atripscape expeditions", "Dolomites Cloudline Traverse", "Milos kayak", "Yakushima forest"],
@@ -395,7 +405,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/atripscape/dolomites-and-alps",
-    title: "Dolomites Cloudline & Fitz Roy Alpine Guide — atripscape. | ZypByte",
+    title: "Dolomites & Fitz Roy Treks | atripscape. · ZypByte",
     description:
       "Inside atripscape.'s flagship mountain traverses: Seceda & Cortina limestone spires in Italy and El Chaltén granite peaks in Patagonia.",
     keywords: ["Dolomites Cloudline Traverse", "Seceda ridge hike", "Fitz Roy trek", "atripscape"],
@@ -416,7 +426,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/atripscape/milos-and-coastal",
-    title: "Milos Sea Caves & Tyrrhenian Coastal Voyages — atripscape. | ZypByte",
+    title: "Milos Caves & Coastal Sails | atripscape. · ZypByte",
     description:
       "Paddle glowing turquoise sea arches in the Cyclades or sail the Amalfi and Capri coastline with atripscape.'s Water terrain collection.",
     keywords: ["Milos sea caves kayak", "Tyrrhenian sail", "Amalfi coast trip", "atripscape"],
@@ -437,7 +447,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/atripscape/traveler-stories-and-dice",
-    title: "Traveler Field Stories & Roll-the-Dice Discovery — atripscape. | ZypByte",
+    title: "Field Stories & Surprise Dice | atripscape. · ZypByte",
     description:
       "Read 5 first-person field dispatches from Seceda, Milos, Erg Chebbi, Lofoten, and Banff—or roll the dice to discover your next adventure.",
     keywords: ["atripscape stories", "roll the dice travel", "surprise trip generator"],
@@ -460,7 +470,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   // --- SpyCam Pro, Lab & Legal Pages (6) ---
   {
     path: "/projects/spycam-pro",
-    title: "SpyCam Pro by ZypByte — Privacy-First Local Recording Suite",
+    title: "SpyCam Pro — Local Privacy Recorder | ZypByte",
     description:
       "SpyCam Pro is a privacy-first recording utility built around 100% local on-device processing for camera, voice, and screen capture.",
     keywords: ["SpyCam Pro", "privacy recording app", "local camera capture", "ZypByte"],
@@ -469,7 +479,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/projects/spycam-pro/local-capture",
-    title: "Local Camera, Voice & Screen Capture — SpyCam Pro | ZypByte",
+    title: "Local Cam, Voice & Screen | SpyCam Pro · ZypByte",
     description:
       "How SpyCam Pro keeps video, microphone audio, and Android screen recordings strictly on-device with zero silent cloud uploads.",
     keywords: ["SpyCam Pro local capture", "Android CameraX", "on-device recording"],
@@ -495,7 +505,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/lab",
-    title: "The Lab — 4 Playable Interactive Experiments | ZypByte",
+    title: "The Lab — 4 Playable Browser Games | ZypByte",
     description:
       "Play four lightweight browser experiments from ZypByte Lab: Tile Shift (2048), Lab Runner, Signal Match, and Reflex Core.",
     keywords: ["ZypByte Lab", "Tile Shift 2048", "Lab Runner", "Signal Match", "Reflex Core"],
@@ -504,7 +514,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/privacy-policy",
-    title: "App Privacy Policies — ZypByte Studio",
+    title: "App Privacy Policies | ZypByte Pvt. Ltd.",
     description:
       "Plain-English privacy policies and permission disclosures for ZypByte applications, including SpyCam Pro.",
     keywords: ["ZypByte privacy policy", "app permissions", "SpyCam Pro privacy"],
@@ -513,7 +523,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/privacy-policy/spycam-pro",
-    title: "SpyCam Pro Privacy Policy | ZypByte",
+    title: "SpyCam Pro Privacy Policy | ZypByte Pvt. Ltd.",
     description:
       "Full Privacy Policy for SpyCam Pro covering camera, microphone, screen capture, local storage, and user responsibilities.",
     keywords: ["SpyCam Pro privacy policy", "Android recording privacy", "ZypByte"],
@@ -522,7 +532,7 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
   },
   {
     path: "/terms",
-    title: "Terms of Use — ZypByte Studio",
+    title: "Terms of Use | ZypByte Pvt. Ltd.",
     description:
       "Terms of Use and general legal disclosures for ZypByte websites, interactive experiments, and mobile applications.",
     keywords: ["ZypByte terms of use", "legal", "ZypByte studio"],

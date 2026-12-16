@@ -124,6 +124,14 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
                   Move or click to ripple · Scroll to rise next liquid
                 </div>
 
+                <img
+                  src="/logo-192.png"
+                  alt="ZypByte Pvt. Ltd. logo"
+                  width={76}
+                  height={76}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/40 shadow-lg mx-auto mb-5 object-cover"
+                />
+
                 <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[0.95] drop-shadow-sm">
                   ZypByte
                 </h1>

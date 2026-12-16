@@ -159,8 +159,18 @@ export const ComicStorySection: React.FC = () => {
       {/* Minimal Comic Footer */}
       <footer className="border-t-2 border-ink bg-white py-10 px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
-          <div className="font-display font-bold text-ink text-base">
-            ZypByte <span className="font-normal text-inkMuted">· Interactive Product Studio</span>
+          <div className="flex items-center gap-2.5 font-display font-bold text-ink text-base">
+            <img
+              src="/logo-64.png"
+              alt="ZypByte Pvt. Ltd. logo"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg border border-ink object-cover"
+            />
+            <span>
+              ZypByte Pvt. Ltd.{" "}
+              <span className="font-normal text-inkMuted">· Interactive Product Studio</span>
+            </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs">
             <Link to="/projects" className="hover:text-ink transition-colors">

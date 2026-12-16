@@ -29,11 +29,15 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiquidMode = false }) => {
       >
         <Link
           to="/"
-          className="font-display font-bold tracking-tight text-base sm:text-lg flex items-center gap-2"
+          className="font-display font-bold tracking-tight text-base sm:text-lg flex items-center gap-2 shrink-0"
         >
-          <span
-            className={`inline-block w-2.5 h-2.5 rounded-full ${
-              isLiquidMode ? "bg-sky-300" : "bg-water-base border border-ink"
+          <img
+            src="/logo-64.png"
+            alt="ZypByte Pvt. Ltd. logo"
+            width={28}
+            height={28}
+            className={`w-7 h-7 rounded-full object-cover ${
+              isLiquidMode ? "border border-white/50" : "border border-ink"
             }`}
           />
           ZypByte

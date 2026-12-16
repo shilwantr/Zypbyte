@@ -118,10 +118,19 @@ export const StudioManifestoAndEcosystem: React.FC = () => {
           </svg>
 
           {/* Center ZypByte Core */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-full bg-ink text-white border-2 border-ink text-center shadow-lg">
-            <div className="font-display font-bold text-sm tracking-tight">ZYPBYTE</div>
-            <div className="font-mono text-[9px] uppercase tracking-widest text-sky-300">
-              Parent Studio
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-full bg-ink text-white border-2 border-ink text-center shadow-lg flex items-center gap-2.5">
+            <img
+              src="/logo-64.png"
+              alt="ZypByte logo"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-full border border-white/30 object-cover"
+            />
+            <div className="text-left">
+              <div className="font-display font-bold text-sm tracking-tight">ZYPBYTE</div>
+              <div className="font-mono text-[9px] uppercase tracking-widest text-sky-300">
+                Pvt. Ltd.
+              </div>
             </div>
           </div>
 

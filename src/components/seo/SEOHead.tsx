@@ -23,10 +23,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route, jsonLd }) => {
     document.title = route.title;
     upsertMeta("name", "description", route.description);
     upsertMeta("name", "keywords", route.keywords.join(", "));
+    upsertMeta("name", "author", "ZypByte Pvt. Ltd.");
+    upsertMeta("name", "publisher", "ZypByte Pvt. Ltd.");
     upsertMeta("name", "robots", "index, follow, max-image-preview:large");
 
     // Open Graph & Twitter Card
-    upsertMeta("property", "og:site_name", "ZypByte");
+    upsertMeta("property", "og:site_name", "ZypByte Pvt. Ltd.");
     upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:title", route.title);
     upsertMeta("property", "og:description", route.description);
@@ -52,9 +54,11 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route, jsonLd }) => {
     const baseOrg = {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "ZypByte",
+      name: "ZypByte Pvt. Ltd.",
+      legalName: "ZypByte Pvt. Ltd.",
+      alternateName: "ZypByte",
       url: SITE_URL,
-      logo: `${SITE_URL}/og-zypbyte.png`,
+      logo: `${SITE_URL}/logo-192.png`,
     };
 
     const payload = jsonLd ? (Array.isArray(jsonLd) ? [baseOrg, ...jsonLd] : [baseOrg, jsonLd]) : [baseOrg];
