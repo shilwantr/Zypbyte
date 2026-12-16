@@ -273,13 +273,13 @@ export const ContactPage: React.FC = () => {
             <div className="font-mono text-xs uppercase tracking-widest text-inkMuted">
               Studio Email
             </div>
-            <div className="font-display text-2xl font-bold text-ink mt-1">hello@zypbyte.com</div>
+            <div className="font-display text-2xl font-bold text-ink mt-1">care@zypbyte.com</div>
             <p className="text-sm text-inkMuted mt-1">
               Canonical domain: {SITE_URL}
             </p>
           </div>
           <a
-            href="mailto:hello@zypbyte.com"
+            href="mailto:care@zypbyte.com"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-white text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             <Mail className="w-4 h-4" />
