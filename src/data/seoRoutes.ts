@@ -13,7 +13,7 @@ export interface SeoRouteConfig {
   keywords: string[];
   priority: number;
   changefreq: "weekly" | "monthly";
-  parentProject?: "instilll" | "swipeplay" | "atripscape";
+  parentProject?: "instilll" | "swipeplay" | "spycam-pro" | "atripscape";
   eyebrow?: string;
   h1?: string;
   characterSpeaker?: "pip" | "mina";
@@ -455,6 +455,79 @@ export const ALL_SEO_ROUTES: SeoRouteConfig[] = [
         body: "From 5 AM clouds on Seceda Ridge to the quietest desert night in Erg Chebbi and green arctic skies in Lofoten, traveler stories anchor every destination in real moments.",
       },
     ],
+  },
+
+  // --- SpyCam Pro, Lab & Legal Pages (6) ---
+  {
+    path: "/projects/spycam-pro",
+    title: "SpyCam Pro by ZypByte — Privacy-First Local Recording Suite",
+    description:
+      "SpyCam Pro is a privacy-first recording utility built around 100% local on-device processing for camera, voice, and screen capture.",
+    keywords: ["SpyCam Pro", "privacy recording app", "local camera capture", "ZypByte"],
+    priority: 0.9,
+    changefreq: "weekly",
+  },
+  {
+    path: "/projects/spycam-pro/local-capture",
+    title: "Local Camera, Voice & Screen Capture — SpyCam Pro | ZypByte",
+    description:
+      "How SpyCam Pro keeps video, microphone audio, and Android screen recordings strictly on-device with zero silent cloud uploads.",
+    keywords: ["SpyCam Pro local capture", "Android CameraX", "on-device recording"],
+    priority: 0.8,
+    changefreq: "monthly",
+    parentProject: "spycam-pro",
+    eyebrow: "SpyCam Pro · Local Capture",
+    h1: "100% On-Device Camera, Voice & Screen Capture",
+    characterSpeaker: "pip",
+    characterNote:
+      "Every frame and audio sample stays inside your device storage—you decide when anything is exported or deleted.",
+    sections: [
+      {
+        heading: "Built Around User Control",
+        body: "SpyCam Pro unifies camera, microphone, and Android screen capture into a single local-first utility without advertising profiles or background cloud sync.",
+        bullets: [
+          "CameraX video capture initiated strictly by user action.",
+          "Microphone audio capture with explicit Android permission controls.",
+          "Local-only storage with user-managed export and deletion.",
+        ],
+      },
+    ],
+  },
+  {
+    path: "/lab",
+    title: "The Lab — 4 Playable Interactive Experiments | ZypByte",
+    description:
+      "Play four lightweight browser experiments from ZypByte Lab: Tile Shift (2048), Lab Runner, Signal Match, and Reflex Core.",
+    keywords: ["ZypByte Lab", "Tile Shift 2048", "Lab Runner", "Signal Match", "Reflex Core"],
+    priority: 0.9,
+    changefreq: "weekly",
+  },
+  {
+    path: "/privacy-policy",
+    title: "App Privacy Policies — ZypByte Studio",
+    description:
+      "Plain-English privacy policies and permission disclosures for ZypByte applications, including SpyCam Pro.",
+    keywords: ["ZypByte privacy policy", "app permissions", "SpyCam Pro privacy"],
+    priority: 0.6,
+    changefreq: "monthly",
+  },
+  {
+    path: "/privacy-policy/spycam-pro",
+    title: "SpyCam Pro Privacy Policy | ZypByte",
+    description:
+      "Full Privacy Policy for SpyCam Pro covering camera, microphone, screen capture, local storage, and user responsibilities.",
+    keywords: ["SpyCam Pro privacy policy", "Android recording privacy", "ZypByte"],
+    priority: 0.6,
+    changefreq: "monthly",
+  },
+  {
+    path: "/terms",
+    title: "Terms of Use — ZypByte Studio",
+    description:
+      "Terms of Use and general legal disclosures for ZypByte websites, interactive experiments, and mobile applications.",
+    keywords: ["ZypByte terms of use", "legal", "ZypByte studio"],
+    priority: 0.5,
+    changefreq: "monthly",
   },
 ];
 

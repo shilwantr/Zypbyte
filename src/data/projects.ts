@@ -1,4 +1,6 @@
-export type ProjectSlug = "instilll" | "swipeplay" | "atripscape";
+import { SPYCAM_PRO_PROJECT } from "./romalabsMergedData";
+
+export type ProjectSlug = "instilll" | "swipeplay" | "spycam-pro" | "atripscape";
 
 export interface ProjectMeta {
   slug: ProjectSlug;
@@ -111,6 +113,7 @@ export const ZYPBYTE_PROJECTS: ProjectMeta[] = [
       },
     ],
   },
+  SPYCAM_PRO_PROJECT,
   {
     slug: "atripscape",
     path: "/projects/atripscape",

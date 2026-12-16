@@ -44,7 +44,17 @@ const PALETTES: PaletteDef[] = [
     foamCss: "rgba(254, 249, 195, 0.9)",
   },
   {
-    // 3: atripscape. Explorer Emerald-Cyan
+    // 3: SpyCam Pro Deep Slate & Crimson-Gold REC
+    deepRGB: [24 / 255, 24 / 255, 27 / 255],
+    midRGB: [153 / 255, 27 / 255, 27 / 255],
+    crestRGB: [245 / 255, 158 / 255, 11 / 255],
+    deepCss: "#18181B",
+    midCss: "#991B1B",
+    crestCss: "#F59E0B",
+    foamCss: "rgba(254, 243, 199, 0.9)",
+  },
+  {
+    // 4: atripscape. Explorer Emerald-Cyan
     deepRGB: [6 / 255, 95 / 255, 70 / 255],
     midRGB: [16 / 255, 185 / 255, 129 / 255],
     crestRGB: [34 / 255, 211 / 255, 238 / 255],
@@ -189,24 +199,28 @@ export const WaterLiquidCanvas: React.FC<WaterLiquidCanvasProps> = ({
      *  - dripT: 0..1 glass-drip progress at the end of atripscape.
      */
     const resolveLiquidState = (p: number) => {
-      if (p < 0.18) {
+      if (p < 0.14) {
         return { baseIdx: 0, fillIdx: -1, fillLevel: 0, dripT: 0 };
       }
-      if (p < 0.44) {
-        const t = (p - 0.18) / 0.26; // inSTILLL rises from 0% -> 100%
+      if (p < 0.34) {
+        const t = (p - 0.14) / 0.20; // inSTILLL rises 0% -> 100%
         return { baseIdx: 0, fillIdx: 1, fillLevel: t, dripT: 0 };
       }
-      if (p < 0.70) {
-        const t = (p - 0.44) / 0.26; // SwipePlay rises from 0% -> 100%
+      if (p < 0.54) {
+        const t = (p - 0.34) / 0.20; // SwipePlay rises 0% -> 100%
         return { baseIdx: 1, fillIdx: 2, fillLevel: t, dripT: 0 };
       }
-      if (p < 0.87) {
-        const t = (p - 0.70) / 0.17; // atripscape. rises from 0% -> 100%
+      if (p < 0.72) {
+        const t = (p - 0.54) / 0.18; // SpyCam Pro rises 0% -> 100%
         return { baseIdx: 2, fillIdx: 3, fillLevel: t, dripT: 0 };
       }
+      if (p < 0.88) {
+        const t = (p - 0.72) / 0.16; // atripscape. rises 0% -> 100%
+        return { baseIdx: 3, fillIdx: 4, fillLevel: t, dripT: 0 };
+      }
       // Glass-Drip Finale: atripscape. emerald-cyan sheet drains off the glass
-      const dripT = Math.min(1, (p - 0.87) / 0.13);
-      return { baseIdx: 3, fillIdx: -1, fillLevel: 0, dripT };
+      const dripT = Math.min(1, (p - 0.88) / 0.12);
+      return { baseIdx: 4, fillIdx: -1, fillLevel: 0, dripT };
     };
 
     const drawRisingLiquid = (
@@ -468,7 +482,7 @@ export const WaterLiquidCanvas: React.FC<WaterLiquidCanvasProps> = ({
       if (fillIdx !== -1 && fillLevel > 0) {
         drawRisingLiquid(PALETTES[fillIdx], fillLevel, t, vel);
       } else if (dripT > 0) {
-        drawGlassDripFinale(PALETTES[3], dripT, t, now);
+        drawGlassDripFinale(PALETTES[4], dripT, t, now);
       }
 
       rafId = requestAnimationFrame(render);

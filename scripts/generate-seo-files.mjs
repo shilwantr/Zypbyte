@@ -31,6 +31,12 @@ const ROUTES = [
   { path: "/projects/atripscape/dolomites-and-alps", title: "Dolomites Cloudline & Fitz Roy Alpine Guide — atripscape. | ZypByte", description: "Inside atripscape.'s flagship mountain traverses in Italy and Patagonia.", priority: "0.8", changefreq: "monthly" },
   { path: "/projects/atripscape/milos-and-coastal", title: "Milos Sea Caves & Tyrrhenian Coastal Voyages — atripscape. | ZypByte", description: "Paddle turquoise Cyclades sea arches and sail the Amalfi coastline with atripscape.", priority: "0.8", changefreq: "monthly" },
   { path: "/projects/atripscape/traveler-stories-and-dice", title: "Traveler Field Stories & Roll-the-Dice Discovery — atripscape. | ZypByte", description: "Read 5 first-person field stories or roll the dice for a surprise expedition in atripscape.", priority: "0.8", changefreq: "monthly" },
+  { path: "/projects/spycam-pro", title: "SpyCam Pro by ZypByte — Privacy-First Local Recording Suite", description: "SpyCam Pro is a privacy-first recording utility built around 100% local on-device processing for camera, voice, and screen capture.", priority: "0.9", changefreq: "weekly" },
+  { path: "/projects/spycam-pro/local-capture", title: "Local Camera, Voice & Screen Capture — SpyCam Pro | ZypByte", description: "How SpyCam Pro keeps video, microphone audio, and Android screen recordings strictly on-device with zero silent cloud uploads.", priority: "0.8", changefreq: "monthly" },
+  { path: "/lab", title: "The Lab — 4 Playable Interactive Experiments | ZypByte", description: "Play four lightweight browser experiments from ZypByte Lab: Tile Shift (2048), Lab Runner, Signal Match, and Reflex Core.", priority: "0.9", changefreq: "weekly" },
+  { path: "/privacy-policy", title: "App Privacy Policies — ZypByte Studio", description: "Plain-English privacy policies and permission disclosures for ZypByte applications, including SpyCam Pro.", priority: "0.6", changefreq: "monthly" },
+  { path: "/privacy-policy/spycam-pro", title: "SpyCam Pro Privacy Policy | ZypByte", description: "Full Privacy Policy for SpyCam Pro covering camera, microphone, screen capture, local storage, and user responsibilities.", priority: "0.6", changefreq: "monthly" },
+  { path: "/terms", title: "Terms of Use — ZypByte Studio", description: "Terms of Use and general legal disclosures for ZypByte websites, interactive experiments, and mobile applications.", priority: "0.5", changefreq: "monthly" },
 ];
 
 function escapeHtml(str) {

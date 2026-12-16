@@ -4,7 +4,10 @@ import { AnimatePresence } from "framer-motion";
 import { LandingPage } from "./pages/LandingPage";
 import { InstilllPage } from "./pages/InstilllPage";
 import { SwipePlayPage } from "./pages/SwipePlayPage";
+import { SpyCamProPage } from "./pages/SpyCamProPage";
 import { AtripscapePage } from "./pages/AtripscapePage";
+import { LabPage } from "./pages/LabPage";
+import { PrivacyIndexPage, SpyCamPrivacyPage, TermsPage } from "./pages/PrivacyPages";
 import { DeepDivePage } from "./pages/DeepDivePage";
 import {
   ProjectsIndexPage,
@@ -70,7 +73,12 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/projects/instilll" element={<InstilllPage />} />
         <Route path="/projects/swipeplay" element={<SwipePlayPage />} />
+        <Route path="/projects/spycam-pro" element={<SpyCamProPage />} />
         <Route path="/projects/atripscape" element={<AtripscapePage />} />
+        <Route path="/lab" element={<LabPage />} />
+        <Route path="/privacy-policy" element={<PrivacyIndexPage />} />
+        <Route path="/privacy-policy/spycam-pro" element={<SpyCamPrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         {deepDiveRoutes.map((route) => (
           <Route key={route.path} path={route.path} element={<DeepDivePage route={route} />} />
         ))}

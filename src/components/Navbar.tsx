@@ -62,6 +62,20 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiquidMode = false }) => {
               </Link>
             );
           })}
+          <Link
+            to="/lab"
+            className={`px-3 py-1 rounded-full transition-colors ${
+              pathname === "/lab"
+                ? isLiquidMode
+                  ? "bg-white text-ink font-semibold"
+                  : "bg-ink text-white font-semibold"
+                : isLiquidMode
+                ? "hover:bg-white/15 text-white/90"
+                : "hover:bg-zinc-100 text-inkMuted hover:text-ink"
+            }`}
+          >
+            Lab
+          </Link>
         </div>
 
         <Link

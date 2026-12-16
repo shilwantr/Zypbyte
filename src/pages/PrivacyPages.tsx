@@ -1,0 +1,221 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Navbar } from "../components/Navbar";
+import { SEOHead } from "../components/seo/SEOHead";
+import { getSeoRoute } from "../data/seoRoutes";
+import { appPrivacyPolicies, findPrivacyPolicy } from "../data/privacyPolicies";
+
+export const PrivacyIndexPage: React.FC = () => {
+  const route = getSeoRoute("/privacy-policy")!;
+
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      <SEOHead route={route} />
+      <Navbar isLiquidMode={false} />
+
+      <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-inkMuted hover:text-ink transition-colors mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to ZypByte Landing
+        </Link>
+
+        <header className="pb-10 border-b border-zinc-200">
+          <span className="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 bg-white border-2 border-ink shadow-comic-sm mb-4">
+            ZypByte · Legal &amp; Transparency
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+            App Privacy Policies
+          </h1>
+          <p className="mt-4 text-lg text-inkMuted leading-relaxed">
+            Plain-English privacy disclosures written to be read, not skimmed past.
+          </p>
+        </header>
+
+        <div className="grid gap-6 mt-10">
+          {appPrivacyPolicies.map((policy) => (
+            <Link
+              key={policy.slug}
+              to={`/privacy-policy/${policy.slug}`}
+              className="comic-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div>
+                <div className="flex items-center gap-2 font-mono text-xs text-inkMuted mb-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <span>
+                    PRODUCT {policy.productNumber} · {policy.category}
+                  </span>
+                </div>
+                <h2 className="font-display text-2xl font-bold text-ink">{policy.appName}</h2>
+                <p className="text-sm text-inkMuted mt-1 max-w-xl">{policy.tagline}</p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-4 py-2 rounded-full bg-ink text-white shrink-0">
+                Read Policy
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export const SpyCamPrivacyPage: React.FC = () => {
+  const route = getSeoRoute("/privacy-policy/spycam-pro")!;
+  const policy = findPrivacyPolicy("spycam-pro")!;
+
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      <SEOHead route={route} />
+      <Navbar isLiquidMode={false} />
+
+      <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
+        <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-inkMuted mb-8">
+          <Link to="/privacy-policy" className="hover:text-ink">
+            Privacy Policies
+          </Link>
+          <span>/</span>
+          <span className="text-ink font-semibold">{policy.appName}</span>
+        </div>
+
+        <header className="pb-10 border-b border-zinc-200">
+          <div className="font-mono text-xs uppercase tracking-widest text-inkMuted mb-2">
+            Product {policy.productNumber} · {policy.category} · Effective {policy.effectiveDate}
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+            {policy.appName} Privacy Policy
+          </h1>
+          <p className="mt-4 text-lg text-inkMuted leading-relaxed">{policy.tagline}</p>
+        </header>
+
+        <section className="py-8 space-y-4 border-b border-zinc-200">
+          {policy.intro.map((p) => (
+            <p key={p} className="text-base text-ink/90 leading-relaxed">
+              {p}
+            </p>
+          ))}
+        </section>
+
+        <div className="space-y-10 py-10">
+          {policy.sections.map((sec) => (
+            <section key={sec.id} id={sec.id} className="space-y-4">
+              <h2 className="font-display text-2xl font-bold text-ink">{sec.title}</h2>
+              {sec.blocks.map((block, bIdx) =>
+                block.kind === "text" ? (
+                  <div key={bIdx} className="space-y-2">
+                    {block.heading && (
+                      <h3 className="font-display text-lg font-semibold text-ink pt-1">
+                        {block.heading}
+                      </h3>
+                    )}
+                    {block.paragraphs.map((p) => (
+                      <p key={p} className="text-sm sm:text-base text-inkMuted leading-relaxed">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ) : (
+                  <ul key={bIdx} className="space-y-2 pl-2">
+                    {block.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm sm:text-base text-ink/90"
+                      >
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-ink shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )
+              )}
+            </section>
+          ))}
+        </div>
+
+        <section className="comic-card rounded-2xl p-6 bg-white space-y-3">
+          <div className="grid sm:grid-cols-2 gap-4">
+            {policy.contact.map((c) => (
+              <div key={c.label}>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-inkMuted">
+                  {c.label}
+                </div>
+                <div className="font-display font-bold text-ink">{c.value}</div>
+              </div>
+            ))}
+          </div>
+          <p className="pt-3 border-t border-zinc-200 font-mono text-xs text-inkMuted">
+            {policy.closing}
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+};
+
+export const TermsPage: React.FC = () => {
+  const route = getSeoRoute("/terms")!;
+
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      <SEOHead route={route} />
+      <Navbar isLiquidMode={false} />
+
+      <main className="max-w-4xl mx-auto px-6 pt-28 pb-24">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-inkMuted hover:text-ink transition-colors mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to ZypByte Landing
+        </Link>
+
+        <header className="pb-10 border-b border-zinc-200">
+          <span className="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 bg-white border-2 border-ink shadow-comic-sm mb-4">
+            ZypByte · Legal
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+            Terms of Use
+          </h1>
+          <p className="mt-4 text-lg text-inkMuted leading-relaxed">
+            General terms governing ZypByte websites, interactive browser experiments, and studio software.
+          </p>
+        </header>
+
+        <article className="space-y-8 py-10">
+          <section className="space-y-2">
+            <h2 className="font-display text-2xl font-bold text-ink">1. Acceptance of Terms</h2>
+            <p className="text-base text-inkMuted leading-relaxed">
+              By accessing https://www.zypbyte.com/ or using ZypByte applications and interactive lab experiments, you agree to these Terms of Use and applicable laws.
+            </p>
+          </section>
+          <section className="space-y-2">
+            <h2 className="font-display text-2xl font-bold text-ink">2. Responsible &amp; Lawful Use</h2>
+            <p className="text-base text-inkMuted leading-relaxed">
+              You are solely responsible for ensuring that your use of ZypByte utilities—including SpyCam Pro, inSTILLL, SwipePlay, and atripscape.—complies with all local, state, and national regulations.
+            </p>
+          </section>
+          <section className="space-y-2">
+            <h2 className="font-display text-2xl font-bold text-ink">3. Disclaimer</h2>
+            <p className="text-base text-inkMuted leading-relaxed">
+              ZypByte software and web previews are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, to the extent permitted by applicable law.
+            </p>
+          </section>
+          <section className="space-y-2">
+            <h2 className="font-display text-2xl font-bold text-ink">4. Contact</h2>
+            <p className="text-base text-inkMuted leading-relaxed">
+              Questions regarding these terms may be sent to{" "}
+              <a href="mailto:care@zypbyte.com" className="text-ink underline">
+                care@zypbyte.com
+              </a>
+              .
+            </p>
+          </section>
+        </article>
+      </main>
+    </div>
+  );
+};

@@ -48,11 +48,12 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
 
       // Sync text swap right as each rising liquid passes ~55% screen height
       let nextStage = 0;
-      if (latest < 0.30) nextStage = 0;
-      else if (latest < 0.56) nextStage = 1;
-      else if (latest < 0.78) nextStage = 2;
-      else if (latest < 0.91) nextStage = 3;
-      else nextStage = 4;
+      if (latest < 0.23) nextStage = 0;
+      else if (latest < 0.43) nextStage = 1;
+      else if (latest < 0.62) nextStage = 2;
+      else if (latest < 0.79) nextStage = 3;
+      else if (latest < 0.91) nextStage = 4;
+      else nextStage = 5;
 
       setActiveStage((prev) => {
         if (prev !== nextStage) {
@@ -65,7 +66,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
     });
   }, [scrollYProgress, onLiquidModeChange]);
 
-  const activeProject = activeStage >= 1 && activeStage <= 3 ? ZYPBYTE_PROJECTS[activeStage - 1] : null;
+  const activeProject = activeStage >= 1 && activeStage <= 4 ? ZYPBYTE_PROJECTS[activeStage - 1] : null;
 
   return (
     <section
@@ -97,7 +98,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
           aria-pressed={soundOn}
           aria-label={soundOn ? "Mute fluid sound effects" : "Enable fluid sound effects"}
           className={`fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono font-semibold transition-all ${
-            activeStage < 4
+            activeStage < 5
               ? "bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md"
               : "bg-white text-ink border-2 border-ink shadow-comic-sm hover:-translate-y-0.5"
           }`}
@@ -169,7 +170,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
               >
                 <div className="md:col-span-7 space-y-5">
                   <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md">
-                    <span>0{activeStage} / 03</span>
+                    <span>0{activeStage} / 04</span>
                     <span>·</span>
                     <span>{activeProject.category}</span>
                   </div>
@@ -193,7 +194,7 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
                       <ArrowRight className="w-4 h-4" />
                     </Link>
 
-                    {activeStage === 3 && (
+                    {activeStage === 4 && (
                       <span className="text-xs font-mono uppercase tracking-wider text-white/90">
                         Keep scrolling to drip off the glass ↓
                       </span>
@@ -222,9 +223,9 @@ export const LiquidScrollShowcase: React.FC<LiquidScrollShowcaseProps> = ({
         </div>
 
         {/* Minimal Stage Indicator Rail */}
-        {activeStage < 4 && (
+        {activeStage < 5 && (
           <div className="hidden sm:flex flex-col gap-2.5 fixed right-6 top-1/2 -translate-y-1/2 z-30">
-            {["ZypByte", "inSTILLL", "SwipePlay", "atripscape."].map((label, idx) => (
+            {["ZypByte", "inSTILLL", "SwipePlay", "SpyCam Pro", "atripscape."].map((label, idx) => (
               <div key={label} className="flex items-center justify-end gap-2">
                 <span
                   className={`text-[11px] font-mono uppercase tracking-wider transition-opacity ${

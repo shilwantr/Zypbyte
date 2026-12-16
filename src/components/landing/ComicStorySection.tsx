@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Layers, Sparkles, Zap } from "lucide-react";
 import { SketchCharacter } from "../comic/SketchCharacter";
 import { SpeechBubble } from "../comic/SpeechBubble";
+import { StudioManifestoAndEcosystem } from "./StudioManifestoAndEcosystem";
 import { ZYPBYTE_PROJECTS } from "../../data/projects";
 
 const STUDIO_CONCEPTS = [
@@ -93,7 +94,10 @@ export const ComicStorySection: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 2: 2D Comic Project Directory Grid */}
+      {/* Section 2: Studio Manifesto, Principles, Ecosystem & Lab */}
+      <StudioManifestoAndEcosystem />
+
+      {/* Section 3: 2D Comic Project Directory Grid */}
       <section className="max-w-6xl mx-auto px-6 pb-28">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
@@ -109,7 +113,7 @@ export const ComicStorySection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ZYPBYTE_PROJECTS.map((project, idx) => (
             <motion.div
               key={project.slug}
@@ -162,6 +166,9 @@ export const ComicStorySection: React.FC = () => {
             <Link to="/projects" className="hover:text-ink transition-colors">
               /projects
             </Link>
+            <Link to="/lab" className="hover:text-ink transition-colors">
+              /lab
+            </Link>
             <Link to="/about" className="hover:text-ink transition-colors">
               /about
             </Link>
@@ -173,6 +180,12 @@ export const ComicStorySection: React.FC = () => {
             </Link>
             <Link to="/contact" className="hover:text-ink transition-colors">
               /contact
+            </Link>
+            <Link to="/privacy-policy" className="hover:text-ink transition-colors">
+              /privacy-policy
+            </Link>
+            <Link to="/terms" className="hover:text-ink transition-colors">
+              /terms
             </Link>
             {ZYPBYTE_PROJECTS.map((p) => (
               <Link key={p.slug} to={p.path} className="hover:text-ink transition-colors">
