@@ -1,16 +1,16 @@
 import React, { useState } from "react";
 import { Navbar } from "../components/Navbar";
 import { LiquidScrollShowcase } from "../components/landing/LiquidScrollShowcase";
+import { ComicStorySection } from "../components/landing/ComicStorySection";
 
 export const LandingPage: React.FC = () => {
-  const [isLiquidMode, setIsLiquidMode] = useState(true);
+  const [isLiquidMode, setIsLiquidMode] = useState<boolean>(true);
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <main className="min-h-screen bg-paper">
       <Navbar isLiquidMode={isLiquidMode} />
-      <main>
-        <LiquidScrollShowcase onLiquidModeChange={setIsLiquidMode} />
-      </main>
-    </div>
+      <LiquidScrollShowcase onLiquidModeChange={setIsLiquidMode} />
+      <ComicStorySection />
+    </main>
   );
 };
